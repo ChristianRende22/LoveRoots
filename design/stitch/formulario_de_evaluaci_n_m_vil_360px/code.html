@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveRoots — Formulario de evaluación (Móvil)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6EC6E9',
+        'on-primary': '#1F2937',
+        'primary-container': '#BDECF6',
+        'on-primary-container': '#1F2937',
+        'success': '#8FD694',
+        'on-success': '#1F2937',
+        'success-container': '#D0F4C2',
+        'on-success-container': '#1F2937',
+        'error': '#F48CA5',
+        'on-error': '#1F2937',
+        'error-container': '#FFD1DC',
+        'on-error-container': '#1F2937',
+        'warning': '#FFCF90',
+        'on-warning': '#1F2937',
+        'warning-container': '#FFF1CC',
+        'on-warning-container': '#1F2937',
+        'accent': '#C7A9F7',
+        'on-accent': '#1F2937',
+        'accent-container': '#E5D4FF',
+        'on-accent-container': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'surface-container': '#F9FAFB',
+        'on-surface-variant': '#4B5563',
+        'outline': '#E5E7EB',
+        'outline-variant': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="w-full max-w-[640px] mx-auto px-md py-sm flex items-center justify-between gap-sm">
+        <a href="#inicio" class="inline-flex items-center gap-xs min-h-[44px] text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface rounded-lg">
+          <span class="font-headline text-headline-md-mobile text-on-surface" data-design-text-token="headline-md-mobile">LoveRoots</span>
+          <span class="text-[20px] leading-none" aria-hidden="true">🌱</span>
+        </a>
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Cerrar sesión</span>
+        </button>
+      </div>
+      <div class="w-full max-w-[640px] mx-auto px-md pb-sm flex items-center justify-between border-t border-outline/60 pt-xs">
+        <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Evaluando como <strong class="font-label text-on-surface">Ana López</strong></span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[640px] mx-auto px-md py-lg flex flex-col gap-lg">
+
+      <!-- Person & Progress Header -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span class="inline-flex items-center gap-xs font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            Volver al inicio
+          </span>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums" data-design-text-token="label-md">
+            1 de 3 pendientes
+          </span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-title text-title-md shrink-0" aria-hidden="true">
+            <span data-design-text-token="title-md">CR</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Camila Rojas</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Grupo 4 · Evaluación 360</p>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full bg-outline overflow-hidden" role="progressbar" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso del formulario">
+          <div class="h-full w-1/3 rounded-full bg-primary"></div>
+        </div>
+      </section>
+
+      <!-- 5 Criteria (1-10 Pill Scale) -->
+      <form class="flex flex-col gap-md" id="eval-form">
+        <!-- Criterion 1 -->
+        <fieldset class="bg-surface-container border border-outline rounded-lg p-md flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <legend class="font-title text-title-md text-on-surface" data-design-text-token="title-md">1. Comunicación</legend>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Escucha con atención y expresa sus ideas con claridad.</p>
+          </div>
+          <div class="grid grid-cols-5 gap-sm" data-criterion="1">
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">1</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">2</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">3</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">4</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">5</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">6</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">7</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">8</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-primary text-on-primary border border-primary font-label text-label-md tabular-nums" aria-pressed="true">9</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">10</button>
+          </div>
+        </fieldset>
+
+        <!-- Criterion 2 -->
+        <fieldset class="bg-surface-container border border-outline rounded-lg p-md flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <legend class="font-title text-title-md text-on-surface" data-design-text-token="title-md">2. Trabajo en equipo</legend>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Colabora activamente y apoya a sus compañeros.</p>
+          </div>
+          <div class="grid grid-cols-5 gap-sm" data-criterion="2">
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">1</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">2</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">3</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">4</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">5</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">6</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">7</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-primary text-on-primary border border-primary font-label text-label-md tabular-nums" aria-pressed="true">8</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">9</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">10</button>
+          </div>
+        </fieldset>
+
+        <!-- Criterion 3 -->
+        <fieldset class="bg-surface-container border border-outline rounded-lg p-md flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <legend class="font-title text-title-md text-on-surface" data-design-text-token="title-md">3. Responsabilidad</legend>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Cumple con sus compromisos y tiempos acordados.</p>
+          </div>
+          <div class="grid grid-cols-5 gap-sm" data-criterion="3">
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">1</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">2</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">3</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">4</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">5</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">6</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">7</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">8</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">9</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-primary text-on-primary border border-primary font-label text-label-md tabular-nums" aria-pressed="true">10</button>
+          </div>
+        </fieldset>
+
+        <!-- Criterion 4 -->
+        <fieldset class="bg-surface-container border border-outline rounded-lg p-md flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <legend class="font-title text-title-md text-on-surface" data-design-text-token="title-md">4. Iniciativa</legend>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Propone soluciones y toma acción ante los retos.</p>
+          </div>
+          <div class="grid grid-cols-5 gap-sm" data-criterion="4">
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">1</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">2</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">3</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">4</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">5</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">6</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">7</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-primary text-on-primary border border-primary font-label text-label-md tabular-nums" aria-pressed="true">8</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">9</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">10</button>
+          </div>
+        </fieldset>
+
+        <!-- Criterion 5 -->
+        <fieldset class="bg-surface-container border border-outline rounded-lg p-md flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <legend class="font-title text-title-md text-on-surface" data-design-text-token="title-md">5. Empatía y respeto</legend>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Trata a todos con amabilidad y valora otras opiniones.</p>
+          </div>
+          <div class="grid grid-cols-5 gap-sm" data-criterion="5">
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">1</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">2</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">3</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">4</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">5</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">6</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">7</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">8</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-primary text-on-primary border border-primary font-label text-label-md tabular-nums" aria-pressed="true">9</button>
+            <button type="button" class="score-pill min-h-[44px] rounded-full bg-surface border border-outline text-on-surface font-label text-label-md tabular-nums">10</button>
+          </div>
+        </fieldset>
+
+        <!-- Textarea 1 -->
+        <section class="bg-surface-container border border-outline rounded-lg p-md flex flex-col gap-sm">
+          <label for="fortalezas" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+            Fortalezas principales (obligatorio)
+          </label>
+          <textarea id="fortalezas" rows="3" minlength="30" maxlength="500" placeholder="Describe qué hace muy bien en el equipo..." class="w-full rounded-lg bg-surface border border-outline-variant p-md font-body text-body-md text-on-surface focus:border-on-surface focus:ring-2 focus:ring-primary-container">Camila siempre organiza las tareas del grupo con calma y escucha las ideas de todos antes de decidir.</textarea>
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Mínimo 30, máximo 500 caracteres</span>
+            <span class="char-counter font-label text-label-md text-on-surface tabular-nums" data-for="fortalezas" data-design-text-token="label-md">97 / 500</span>
+          </div>
+        </section>
+
+        <!-- Textarea 2 -->
+        <section class="bg-surface-container border border-outline rounded-lg p-md flex flex-col gap-sm">
+          <label for="mejora" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+            Áreas de mejora (obligatorio)
+          </label>
+          <textarea id="mejora" rows="3" minlength="30" maxlength="500" placeholder="¿Qué podría fortalecer en futuras actividades?" class="w-full rounded-lg bg-surface border border-outline-variant p-md font-body text-body-md text-on-surface focus:border-on-surface focus:ring-2 focus:ring-primary-container">A veces asume demasiadas tareas por su cuenta; delegar más le ayudaría a equilibrar el ritmo.</textarea>
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Mínimo 30, máximo 500 caracteres</span>
+            <span class="char-counter font-label text-label-md text-on-surface tabular-nums" data-for="mejora" data-design-text-token="label-md">92 / 500</span>
+          </div>
+        </section>
+
+        <!-- Navigation & Submit -->
+        <div class="flex flex-col gap-sm pt-sm">
+          <div class="grid grid-cols-2 gap-sm">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+              <span data-design-text-token="label-lg">Anterior</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+              <span data-design-text-token="label-lg">Siguiente</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="open-confirm-modal" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-lg bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">Enviar evaluación</span>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-40 bg-on-surface/40 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="w-full max-w-[360px] bg-surface border border-outline rounded-lg p-lg flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 id="modal-title" class="font-headline text-headline-md-mobile text-on-surface" data-design-text-token="headline-md-mobile">
+            ¿Enviar evaluación?
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Una vez enviada no se puede editar.
+          </p>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <button type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">
+            <span data-design-text-token="label-lg">Confirmar envío</span>
+          </button>
+          <button id="close-confirm-modal" type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg hover:bg-primary-container">
+            <span data-design-text-token="label-lg">Cancelar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('[data-criterion]').forEach(function (group) {
+        group.querySelectorAll('.score-pill').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            group.querySelectorAll('.score-pill').forEach(function (p) {
+              p.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+              p.classList.add('bg-surface', 'border-outline', 'text-on-surface');
+              p.setAttribute('aria-pressed', 'false');
+            });
+            pill.classList.remove('bg-surface', 'border-outline', 'text-on-surface');
+            pill.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+            pill.setAttribute('aria-pressed', 'true');
+          });
+        });
+      });
+
+      document.querySelectorAll('.char-counter').forEach(function (counter) {
+        var target = document.getElementById(counter.getAttribute('data-for'));
+        if (!target) return;
+        target.addEventListener('input', function () {
+          counter.textContent = target.value.length + ' / 500';
+        });
+      });
+
+      var openBtn = document.getElementById('open-confirm-modal');
+      var closeBtn = document.getElementById('close-confirm-modal');
+      var modal = document.getElementById('confirm-modal');
+      if (openBtn && modal) {
+        openBtn.addEventListener('click', function () { modal.classList.remove('hidden'); });
+      }
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', function () { modal.classList.add('hidden'); });
+      }
+    })();
+  </script>
+
+
+</body></html>

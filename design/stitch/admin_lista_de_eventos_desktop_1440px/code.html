@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveRoots Admin — Lista de eventos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6EC6E9',
+        'on-primary': '#1F2937',
+        'primary-container': '#BDECF6',
+        'on-primary-container': '#1F2937',
+        'success': '#8FD694',
+        'on-success': '#1F2937',
+        'success-container': '#D0F4C2',
+        'on-success-container': '#1F2937',
+        'error': '#F48CA5',
+        'on-error': '#1F2937',
+        'error-container': '#FFD1DC',
+        'on-error-container': '#1F2937',
+        'warning': '#FFCF90',
+        'on-warning': '#1F2937',
+        'warning-container': '#FFF1CC',
+        'on-warning-container': '#1F2937',
+        'accent': '#C7A9F7',
+        'on-accent': '#1F2937',
+        'accent-container': '#E5D4FF',
+        'on-accent-container': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'surface-container': '#F9FAFB',
+        'on-surface-variant': '#4B5563',
+        'outline': '#E5E7EB',
+        'outline-variant': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="w-full px-xl py-md flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="#eventos" class="inline-flex items-center gap-sm min-h-[44px] text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface rounded-lg">
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">LoveRoots</span>
+            <span class="text-[22px] leading-none" aria-hidden="true">🌱</span>
+          </a>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-md" data-design-text-token="label-md">Admin</span>
+        </div>
+
+        <div class="flex items-center gap-lg">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center font-label text-label-md" aria-hidden="true">
+              <span data-design-text-token="label-md">VG</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Valeria Gómez</span>
+          </div>
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Cerrar sesión</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Shell: Left Sidebar + Wide Content -->
+    <div class="flex-1 flex flex-col lg:flex-row">
+      <aside class="w-full lg:w-[260px] shrink-0 bg-surface-container border-b lg:border-b-0 lg:border-r border-outline p-lg flex flex-col gap-sm">
+        <nav aria-label="Navegación de administrador" class="flex flex-col gap-xs">
+          <a href="#eventos" class="min-h-[44px] px-md py-sm rounded-lg bg-accent-container text-on-accent-container font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-lg">Eventos</span>
+          </a>
+          <a href="#participantes" class="min-h-[44px] px-md py-sm rounded-lg text-on-surface hover:bg-surface font-label text-label-lg flex items-center gap-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Participantes</span>
+          </a>
+          <a href="#resultados" class="min-h-[44px] px-md py-sm rounded-lg text-on-surface hover:bg-surface font-label text-label-lg flex items-center gap-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Resultados</span>
+          </a>
+          <a href="#ranking" class="min-h-[44px] px-md py-sm rounded-lg text-on-surface hover:bg-surface font-label text-label-lg flex items-center gap-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+            <span data-design-text-token="label-lg">Ranking y CSV</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-xl max-w-[1140px] flex flex-col gap-xl">
+        <!-- Page Header -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Eventos de evaluación 360</h1>
+            <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">Administra procesos de reclutamiento, fases y fechas límite.</p>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-lg bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Crear evento</span>
+          </button>
+        </div>
+
+        <!-- Event Cards Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch" aria-label="Lista de eventos">
+          <!-- Event 1: Evaluación -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline rounded-lg p-lg flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-md">
+                <h2 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Reclutamiento Universitario 2026</h2>
+                <span class="inline-flex items-center px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md shrink-0" data-design-text-token="label-md">Evaluación</span>
+              </div>
+              <div class="grid grid-cols-3 gap-md pt-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Participantes</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">148</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Avance</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">64%</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cierre</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">12 dic</span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex items-center justify-end pt-sm border-t border-outline">
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+                <span data-design-text-token="label-lg">Abrir evento</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Event 2: Registro -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline rounded-lg p-lg flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-md">
+                <h2 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Inducción Comité Académico</h2>
+                <span class="inline-flex items-center px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md shrink-0" data-design-text-token="label-md">Registro</span>
+              </div>
+              <div class="grid grid-cols-3 gap-md pt-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Registrados</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">48 / 72</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Grupos</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">12</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Inicio eval.</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">15 dic</span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex items-center justify-end pt-sm border-t border-outline">
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+                <span data-design-text-token="label-lg">Abrir evento</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Event 3: Borrador -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline rounded-lg p-lg flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-md">
+                <h2 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Taller de Liderazgo Juvenil</h2>
+                <span class="inline-flex items-center px-md py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-md shrink-0" data-design-text-token="label-md">Borrador</span>
+              </div>
+              <div class="grid grid-cols-3 gap-md pt-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Participantes</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">0</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Criterios</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">5</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Editado</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Hoy</span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex items-center justify-end pt-sm border-t border-outline">
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+                <span data-design-text-token="label-lg">Configurar</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Event 4: Cerrado -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline rounded-lg p-lg flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-md">
+                <h2 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Reclutamiento Primavera 2025</h2>
+                <span class="inline-flex items-center px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0" data-design-text-token="label-md">Cerrado</span>
+              </div>
+              <div class="grid grid-cols-3 gap-md pt-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Participantes</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">132</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Completitud</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">98%</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cerrado</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">18 may</span>
+                </div>
+              </div>
+            </div>
+            <footer class="flex items-center justify-end pt-sm border-t border-outline">
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+                <span data-design-text-token="label-lg">Ver resultados</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

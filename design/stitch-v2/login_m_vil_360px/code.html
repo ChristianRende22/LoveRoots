@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveRoots — Iniciar sesión (Móvil)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6EC6E9',
+        'on-primary': '#1F2937',
+        'primary-container': '#BDECF6',
+        'on-primary-container': '#1F2937',
+        'success': '#8FD694',
+        'on-success': '#1F2937',
+        'success-container': '#D0F4C2',
+        'on-success-container': '#1F2937',
+        'error': '#F48CA5',
+        'on-error': '#1F2937',
+        'error-container': '#FFD1DC',
+        'on-error-container': '#1F2937',
+        'warning': '#FFCF90',
+        'on-warning': '#1F2937',
+        'warning-container': '#FFF1CC',
+        'on-warning-container': '#1F2937',
+        'accent': '#C7A9F7',
+        'on-accent': '#1F2937',
+        'accent-container': '#E5D4FF',
+        'on-accent-container': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'surface-container': '#F9FAFB',
+        'on-surface-variant': '#4B5563',
+        'outline': '#94A3B8',
+        'outline-variant': '#94A3B8',
+        'input-border': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible, [tabindex]:focus-visible { outline: 2px solid #1F2937 !important; outline-offset: 2px !important; }
+    input[type="checkbox"]:checked { background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%231F2937' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e") !important; border-color: #1F2937 !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between bg-surface px-md py-xl max-w-[640px] mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Instagram In-App Browser Warning -->
+    <!-- COMPONENT: alert-error -->
+    <div role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="flex items-start gap-md p-md rounded-lg bg-error-container border border-error text-on-error-container">
+      <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">open_in_browser</span>
+      <div class="flex flex-col gap-xs">
+        <p class="font-title text-title-md text-on-error-container" data-design-text-token="title-md">¿Abriste desde Instagram?</p>
+        <p class="font-body text-body-md text-on-error-container text-pretty" data-design-text-token="body-md">El navegador de Instagram bloquea el acceso con Google. Toca el menú (•••) y elige <strong>Abrir en Chrome o Safari</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Centered Login Card -->
+    <main class="flex-1 flex flex-col items-center justify-center py-xl">
+      <div class="w-full bg-surface-container border border-outline rounded-lg p-lg flex flex-col items-center text-center gap-lg">
+        <div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-[32px]" aria-hidden="true">
+          🌱
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">
+            LoveRoots
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Evaluación entre compañeros
+          </p>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-md min-h-[44px] px-lg py-sm rounded-lg bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#1F2937" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5c-.2 1.2-1 2.3-2 3v2.5h3.2c1.9-1.7 3.1-4.3 3.1-7.3z"></path>
+            <path fill="#1F2937" d="M12 22c2.7 0 5-.9 6.7-2.5l-3.2-2.5c-.9.6-2.1 1-3.5 1-2.7 0-4.9-1.8-5.7-4.2H3v2.6C4.7 19.8 8.1 22 12 22z"></path>
+            <path fill="#1F2937" d="M6.3 13.8c-.2-.6-.3-1.2-.3-1.8s.1-1.2.3-1.8V7.6H3C2.4 8.9 2 10.4 2 12s.4 3.1 1 4.4l3.3-2.6z"></path>
+            <path fill="#1F2937" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8C16.9 3.1 14.7 2 12 2 8.1 2 4.7 4.2 3 7.6l3.3 2.6C7.1 7.8 9.3 6 12 6z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Continuar con Google</span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="text-center">
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        Reclutamiento Universitario 2026
+      </p>
+    </footer>
+  </div>
+
+
+</body></html>

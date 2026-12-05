@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveRoots Admin — Vista por persona</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6EC6E9',
+        'on-primary': '#1F2937',
+        'primary-container': '#BDECF6',
+        'on-primary-container': '#1F2937',
+        'success': '#8FD694',
+        'on-success': '#1F2937',
+        'success-container': '#D0F4C2',
+        'on-success-container': '#1F2937',
+        'error': '#F48CA5',
+        'on-error': '#1F2937',
+        'error-container': '#FFD1DC',
+        'on-error-container': '#1F2937',
+        'warning': '#FFCF90',
+        'on-warning': '#1F2937',
+        'warning-container': '#FFF1CC',
+        'on-warning-container': '#1F2937',
+        'accent': '#C7A9F7',
+        'on-accent': '#1F2937',
+        'accent-container': '#E5D4FF',
+        'on-accent-container': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'surface-container': '#F9FAFB',
+        'on-surface-variant': '#4B5563',
+        'outline': '#E5E7EB',
+        'outline-variant': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="w-full px-xl py-md flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="#eventos" class="inline-flex items-center gap-sm min-h-[44px] text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface rounded-lg">
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">LoveRoots</span>
+            <span class="text-[22px] leading-none" aria-hidden="true">🌱</span>
+          </a>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-md" data-design-text-token="label-md">Admin</span>
+        </div>
+
+        <div class="flex items-center gap-lg">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center font-label text-label-md" aria-hidden="true">
+              <span data-design-text-token="label-md">VG</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Valeria Gómez</span>
+          </div>
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Cerrar sesión</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Shell: Left Sidebar + Wide Content -->
+    <div class="flex-1 flex flex-col lg:flex-row">
+      <aside class="w-full lg:w-[260px] shrink-0 bg-surface-container border-b lg:border-b-0 lg:border-r border-outline p-lg flex flex-col gap-sm">
+        <nav aria-label="Navegación de administrador" class="flex flex-col gap-xs">
+          <a href="#eventos" class="min-h-[44px] px-md py-sm rounded-lg text-on-surface hover:bg-surface font-label text-label-lg flex items-center gap-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-lg">Eventos</span>
+          </a>
+          <a href="#participantes" class="min-h-[44px] px-md py-sm rounded-lg text-on-surface hover:bg-surface font-label text-label-lg flex items-center gap-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Participantes</span>
+          </a>
+          <a href="#resultados" class="min-h-[44px] px-md py-sm rounded-lg bg-accent-container text-on-accent-container font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Resultados</span>
+          </a>
+          <a href="#ranking" class="min-h-[44px] px-md py-sm rounded-lg text-on-surface hover:bg-surface font-label text-label-lg flex items-center gap-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+            <span data-design-text-token="label-lg">Ranking y CSV</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-xl max-w-[1140px] flex flex-col gap-xl">
+        <!-- Breadcrumb & Person Header -->
+        <div class="flex flex-col gap-sm">
+          <span class="inline-flex items-center gap-xs font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            Reclutamiento Universitario 2026 / Resultados / Ana López
+          </span>
+          <div class="flex flex-wrap items-center justify-between gap-lg">
+            <div class="flex items-center gap-md">
+              <div class="w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-title text-title-lg shrink-0" aria-hidden="true">
+                <span data-design-text-token="title-lg">AL</span>
+              </div>
+              <div>
+                <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Ana López</h1>
+                <p class="font-body text-body-lg text-on-surface-variant tabular-nums" data-design-text-token="body-lg">Carnet 20230418 · Grupo 4 · 5 evaluaciones de pares</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Grid: Highlighted Global Average + Criteria Bars -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-lg items-stretch">
+          <!-- Promedio Global Destacado -->
+          <article class="bg-accent-container border border-accent rounded-lg p-xl flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-on-accent-container" data-design-text-token="label-lg">Promedio global (pares)</span>
+              <span class="font-display text-display-lg text-on-accent-container tabular-nums" data-design-text-token="display-lg">8.8 / 10</span>
+            </div>
+            <p class="font-body text-body-md text-on-accent-container text-pretty" data-design-text-token="body-md">Calculado con 5 evaluaciones recibidas de compañeros del Grupo 4.</p>
+          </article>
+
+          <!-- Promedio por criterio en barras -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-2 bg-surface-container border border-outline rounded-lg p-lg flex flex-col gap-md">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Promedio por criterio</h2>
+            <div class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Comunicación</span>
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">9.1</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-outline overflow-hidden"><div class="h-full w-[91%] rounded-full bg-primary"></div></div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Trabajo en equipo</span>
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">8.9</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-outline overflow-hidden"><div class="h-full w-[89%] rounded-full bg-primary"></div></div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Responsabilidad</span>
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">9.4</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-outline overflow-hidden"><div class="h-full w-[94%] rounded-full bg-success"></div></div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Iniciativa</span>
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">8.2</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-outline overflow-hidden"><div class="h-full w-[82%] rounded-full bg-accent"></div></div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Empatía y respeto</span>
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">8.6</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-outline overflow-hidden"><div class="h-full w-[86%] rounded-full bg-primary"></div></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Autoevaluación en tarjeta aparte -->
+        <article class="bg-surface-container border border-primary rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[22px] text-on-surface" aria-hidden="true">person_check</span>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Autoevaluación de Ana López</h2>
+            </div>
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums" data-design-text-token="label-md">Promedio propio: 8.6 / 10</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            &#34;Siento que aporté buena organización en las reuniones del grupo, aunque me gustaría mejorar la rapidez con la que reparto tareas al inicio.&#34;
+          </p>
+        </article>
+
+        <!-- Comentarios recibidos con su autor -->
+        <section class="flex flex-col gap-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Comentarios recibidos (con autor)</h2>
+          <div class="flex flex-col gap-md">
+            <article class="bg-surface-container border border-outline rounded-lg p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-md">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Camila Rojas · Carnet 20230112</span>
+                <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">10 dic 2026</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md"><strong>Fortalezas:</strong> Muy puntual y clara al resumir acuerdos después de cada sesión.</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md"><strong>Áreas de mejora:</strong> Animarse a proponer ideas nuevas desde el primer minuto.</p>
+            </article>
+
+            <article class="bg-surface-container border border-outline rounded-lg p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-md">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Mateo Silva · Carnet 20230245</span>
+                <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">9 dic 2026</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md"><strong>Fortalezas:</strong> Siempre dispuesta a ayudar cuando alguien se atrasa con una entrega.</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md"><strong>Áreas de mejora:</strong> Compartir el micrófono con compañeros más tímidos en discusiones largas.</p>
+            </article>
+
+            <article class="bg-surface-container border border-outline rounded-lg p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-md">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Diego Paredes · Carnet 20230509</span>
+                <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">9 dic 2026</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md"><strong>Fortalezas:</strong> Mantiene un ambiente amable y respetuoso incluso bajo presión.</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md"><strong>Áreas de mejora:</strong> Cerrar las reuniones con tiempos más estrictos para cada punto.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveRoots — Evaluación enviada (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6EC6E9',
+        'on-primary': '#1F2937',
+        'primary-container': '#BDECF6',
+        'on-primary-container': '#1F2937',
+        'success': '#8FD694',
+        'on-success': '#1F2937',
+        'success-container': '#D0F4C2',
+        'on-success-container': '#1F2937',
+        'error': '#F48CA5',
+        'on-error': '#1F2937',
+        'error-container': '#FFD1DC',
+        'on-error-container': '#1F2937',
+        'warning': '#FFCF90',
+        'on-warning': '#1F2937',
+        'warning-container': '#FFF1CC',
+        'on-warning-container': '#1F2937',
+        'accent': '#C7A9F7',
+        'on-accent': '#1F2937',
+        'accent-container': '#E5D4FF',
+        'on-accent-container': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'surface-container': '#F9FAFB',
+        'on-surface-variant': '#4B5563',
+        'outline': '#E5E7EB',
+        'outline-variant': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="w-full max-w-[1440px] mx-auto px-xl py-md flex items-center justify-between gap-lg">
+        <a href="#inicio" class="inline-flex items-center gap-sm min-h-[44px] text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface rounded-lg">
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">LoveRoots</span>
+          <span class="text-[22px] leading-none" aria-hidden="true">🌱</span>
+        </a>
+
+        <div class="flex items-center gap-lg">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md" aria-hidden="true">
+              <span data-design-text-token="label-md">AL</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Ana López</span>
+          </div>
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Cerrar sesión</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content (Centered max-w 640px) -->
+    <main class="flex-1 w-full max-w-[640px] mx-auto px-lg py-2xl flex flex-col items-center justify-center">
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-container border border-outline rounded-lg p-xl flex flex-col items-center text-center gap-lg">
+        <div class="w-20 h-20 rounded-full bg-success-container border border-success text-on-success-container flex items-center justify-center" aria-hidden="true">
+          <span class="material-symbols-outlined text-[42px]" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            ¡Evaluación enviada!
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Tu evaluación para <strong>Camila Rojas</strong> se registró correctamente.
+          </p>
+        </div>
+
+        <!-- Timestamp Chip -->
+        <!-- COMPONENT: badge-success -->
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-md">4 de diciembre de 2026 · 12:58 h</span>
+        </span>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full max-w-[320px] inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-lg bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+          <span data-design-text-token="label-lg">Volver al inicio</span>
+        </button>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>

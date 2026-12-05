@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveRoots Admin — Vista previa y validación (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6EC6E9',
+        'on-primary': '#1F2937',
+        'primary-container': '#BDECF6',
+        'on-primary-container': '#1F2937',
+        'success': '#8FD694',
+        'on-success': '#1F2937',
+        'success-container': '#D0F4C2',
+        'on-success-container': '#1F2937',
+        'error': '#F48CA5',
+        'on-error': '#1F2937',
+        'error-container': '#FFD1DC',
+        'on-error-container': '#1F2937',
+        'warning': '#FFCF90',
+        'on-warning': '#1F2937',
+        'warning-container': '#FFF1CC',
+        'on-warning-container': '#1F2937',
+        'accent': '#C7A9F7',
+        'on-accent': '#1F2937',
+        'accent-container': '#E5D4FF',
+        'on-accent-container': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'surface-container': '#F9FAFB',
+        'on-surface-variant': '#4B5563',
+        'outline': '#E5E7EB',
+        'outline-variant': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="w-full px-xl py-md flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="#eventos" class="inline-flex items-center gap-sm min-h-[44px] text-on-surface rounded-lg">
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">LoveRoots</span>
+            <span class="text-[22px] leading-none" aria-hidden="true">🌱</span>
+          </a>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-md" data-design-text-token="label-md">Admin</span>
+        </div>
+
+        <div class="flex items-center gap-lg">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center font-label text-label-md" aria-hidden="true">
+              <span data-design-text-token="label-md">VG</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Valeria Gómez</span>
+          </div>
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg hover:bg-primary-container whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Cerrar sesión</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Shell -->
+    <div class="flex-1 flex flex-col lg:flex-row">
+      <aside class="w-full lg:w-[260px] shrink-0 bg-surface-container border-b lg:border-b-0 lg:border-r border-outline p-lg flex flex-col gap-sm">
+        <nav aria-label="Navegación de administrador" class="flex flex-col gap-xs">
+          <a href="#eventos" class="min-h-[44px] px-md py-sm rounded-lg text-on-surface hover:bg-surface font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-lg">Eventos</span>
+          </a>
+          <a href="#participantes" class="min-h-[44px] px-md py-sm rounded-lg bg-accent-container text-on-accent-container font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Participantes</span>
+          </a>
+          <a href="#resultados" class="min-h-[44px] px-md py-sm rounded-lg text-on-surface hover:bg-surface font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Resultados</span>
+          </a>
+          <a href="#ranking" class="min-h-[44px] px-md py-sm rounded-lg text-on-surface hover:bg-surface font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+            <span data-design-text-token="label-lg">Ranking y CSV</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-xl max-w-[1140px] flex flex-col gap-lg">
+        <!-- Event Header -->
+        <div class="flex flex-col gap-sm">
+          <span class="inline-flex items-center gap-xs font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            Reclutamiento Enero 2027 / Participantes / Vista previa
+          </span>
+          <div class="flex flex-wrap items-center gap-md">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Reclutamiento Enero 2027</h1>
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-md" data-design-text-token="label-md">Borrador</span>
+          </div>
+        </div>
+
+        <!-- 3 Summary Cards -->
+        <section class="grid grid-cols-3 gap-lg" aria-label="Resumen de validación">
+          <article class="bg-surface-container border border-outline rounded-lg p-lg flex items-center justify-between gap-md">
+            <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">112 filas</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">112</span>
+          </article>
+          <article class="bg-success-container border border-success rounded-lg p-lg flex items-center justify-between gap-md">
+            <span class="font-label text-label-lg text-on-success-container" data-design-text-token="label-lg">108 válidas</span>
+            <span class="font-headline text-headline-lg text-on-success-container tabular-nums" data-design-text-token="headline-lg">108</span>
+          </article>
+          <article class="bg-error-container border border-error rounded-lg p-lg flex items-center justify-between gap-md">
+            <span class="font-label text-label-lg text-on-error-container" data-design-text-token="label-lg">4 con errores</span>
+            <span class="font-headline text-headline-lg text-on-error-container tabular-nums" data-design-text-token="headline-lg">4</span>
+          </article>
+        </section>
+
+        <!-- Orange Warning + Filter Row -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <!-- COMPONENT: alert-warning -->
+          <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex-1 min-w-[320px] flex items-center gap-md p-md rounded-lg bg-warning-container border border-warning text-on-warning-container">
+            <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">warning</span>
+            <p class="font-body text-body-md text-on-warning-container" data-design-text-token="body-md">
+              El grupo 7 tiene solo 2 personas, revisa si es correcto
+            </p>
+          </div>
+
+          <label class="inline-flex items-center gap-sm min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline cursor-pointer">
+            <input id="only-errors-desktop" type="checkbox" class="w-5 h-5 rounded-sm border-outline-variant text-primary focus:ring-on-surface">
+            <span class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Mostrar solo errores</span>
+          </label>
+        </div>
+
+        <!-- Validation Table -->
+        <section class="bg-surface-container border border-outline rounded-lg overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline bg-surface">
+                <th class="py-md px-lg font-label text-label-md text-on-surface-variant">Carnet</th>
+                <th class="py-md px-lg font-label text-label-md text-on-surface-variant">Nombre</th>
+                <th class="py-md px-lg font-label text-label-md text-on-surface-variant">Grupo</th>
+                <th class="py-md px-lg font-label text-label-md text-on-surface-variant">Estado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline">
+              <tr class="preview-row-desktop bg-error-container/60" data-error="true">
+                <td class="py-md px-lg font-body text-body-md text-on-error-container tabular-nums">2023041</td>
+                <td class="py-md px-lg font-title text-title-md text-on-error-container">Luis Méndez</td>
+                <td class="py-md px-lg font-body text-body-md text-on-error-container tabular-nums">3</td>
+                <td class="py-md px-lg font-label text-label-md text-on-error-container">Carnet debe tener 8 dígitos</td>
+              </tr>
+              <tr class="preview-row-desktop bg-error-container/60" data-error="true">
+                <td class="py-md px-lg font-body text-body-md text-on-error-container tabular-nums">20230418</td>
+                <td class="py-md px-lg font-title text-title-md text-on-error-container">Carlos Vega</td>
+                <td class="py-md px-lg font-body text-body-md text-on-error-container tabular-nums">5</td>
+                <td class="py-md px-lg font-label text-label-md text-on-error-container">Carnet repetido</td>
+              </tr>
+              <tr class="preview-row-desktop bg-error-container/60" data-error="true">
+                <td class="py-md px-lg font-body text-body-md text-on-error-container tabular-nums">20230912</td>
+                <td class="py-md px-lg font-title text-title-md text-on-error-container">Elena Ríos</td>
+                <td class="py-md px-lg font-body text-body-md text-on-error-container">—</td>
+                <td class="py-md px-lg font-label text-label-md text-on-error-container">Grupo vacío</td>
+              </tr>
+              <tr class="preview-row-desktop bg-error-container/60" data-error="true">
+                <td class="py-md px-lg font-body text-body-md text-on-error-container tabular-nums">2023088</td>
+                <td class="py-md px-lg font-title text-title-md text-on-error-container">Jorge Castro</td>
+                <td class="py-md px-lg font-body text-body-md text-on-error-container tabular-nums">7</td>
+                <td class="py-md px-lg font-label text-label-md text-on-error-container">Carnet debe tener 8 dígitos</td>
+              </tr>
+              <tr class="preview-row-desktop" data-error="false">
+                <td class="py-md px-lg font-body text-body-md text-on-surface tabular-nums">20230418</td>
+                <td class="py-md px-lg font-title text-title-md text-on-surface">Ana López</td>
+                <td class="py-md px-lg font-body text-body-md text-on-surface tabular-nums">4</td>
+                <td class="py-md px-lg"><span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Válida</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Actions Footer -->
+        <section class="flex flex-wrap items-center justify-between gap-md pt-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg hover:bg-primary-container whitespace-nowrap">
+            <span data-design-text-token="label-lg">Cancelar</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg">Corregir y volver a subir</span>
+            </button>
+
+            <!-- COMPONENT: button-primary-disabled -->
+            <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-lg bg-outline text-on-surface-variant font-label text-label-lg cursor-not-allowed whitespace-nowrap">
+              <span data-design-text-token="label-lg">Importar 108 participantes</span>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var cb = document.getElementById('only-errors-desktop');
+      var rows = document.querySelectorAll('.preview-row-desktop');
+      if (cb) {
+        cb.addEventListener('change', function () {
+          rows.forEach(function (r) {
+            if (cb.checked && r.getAttribute('data-error') !== 'true') {
+              r.classList.add('hidden');
+            } else {
+              r.classList.remove('hidden');
+            }
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

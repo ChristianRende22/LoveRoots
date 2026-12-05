@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveRoots — Entrega del grupo (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6EC6E9',
+        'on-primary': '#1F2937',
+        'primary-container': '#BDECF6',
+        'on-primary-container': '#1F2937',
+        'success': '#8FD694',
+        'on-success': '#1F2937',
+        'success-container': '#D0F4C2',
+        'on-success-container': '#1F2937',
+        'error': '#F48CA5',
+        'on-error': '#1F2937',
+        'error-container': '#FFD1DC',
+        'on-error-container': '#1F2937',
+        'warning': '#FFCF90',
+        'on-warning': '#1F2937',
+        'warning-container': '#FFF1CC',
+        'on-warning-container': '#1F2937',
+        'accent': '#C7A9F7',
+        'on-accent': '#1F2937',
+        'accent-container': '#E5D4FF',
+        'on-accent-container': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'surface-container': '#F9FAFB',
+        'on-surface-variant': '#4B5563',
+        'outline': '#94A3B8',
+        'outline-variant': '#94A3B8',
+        'input-border': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible, [tabindex]:focus-visible { outline: 2px solid #1F2937 !important; outline-offset: 2px !important; }
+    input[type="checkbox"]:checked { background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%231F2937' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e") !important; border-color: #1F2937 !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Participant Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="w-full max-w-[1440px] mx-auto px-xl py-md flex items-center justify-between gap-lg">
+        <a href="#inicio" class="inline-flex items-center gap-sm min-h-[44px] text-on-surface rounded-lg">
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">LoveRoots</span>
+          <span class="text-[22px] leading-none" aria-hidden="true">🌱</span>
+        </a>
+
+        <div class="flex items-center gap-lg">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md" aria-hidden="true">
+              <span data-design-text-token="label-md">AL</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Ana López</span>
+          </div>
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg hover:bg-primary-container whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Cerrar sesión</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content (Centered max-w 640px) -->
+    <main class="flex-1 w-full max-w-[640px] mx-auto px-lg py-2xl flex flex-col gap-xl">
+      <section class="flex flex-col items-start gap-sm">
+        <span class="inline-flex items-center gap-xs font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          Volver al inicio
+        </span>
+        <div class="flex flex-wrap items-center gap-md">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Entrega del Grupo 4
+          </h1>
+          <span id="leader-badge-desktop" class="inline-flex items-center px-md py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-md" data-design-text-token="label-md">
+            Eres el líder
+          </span>
+        </div>
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container border border-warning text-on-warning-container font-label text-label-md tabular-nums" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">event_upcoming</span>
+          Fecha límite: 15 ene, 23:59 h
+        </span>
+      </section>
+
+      <!-- Interactive Role State Switcher -->
+      <div class="flex flex-wrap items-center gap-sm" role="tablist" aria-label="Vista según rol">
+        <button type="button" data-role="leader" class="role-tab-desktop min-h-[44px] px-md rounded-lg bg-accent-container text-on-accent-container font-label text-label-md whitespace-nowrap">Soy el líder</button>
+        <button type="button" data-role="member" class="role-tab-desktop min-h-[44px] px-md rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-md whitespace-nowrap">No soy el líder</button>
+        <button type="button" data-role="none" class="role-tab-desktop min-h-[44px] px-md rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-md whitespace-nowrap">Sin líder</button>
+      </div>
+
+      <!-- Member (Read-Only) Info Alert -->
+      <div id="member-alert-desktop" role="alert" class="hidden flex items-center gap-md p-lg rounded-lg bg-primary-container border border-primary text-on-primary-container">
+        <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">info</span>
+        <p class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">
+          Solo el líder, <strong>Ana López</strong>, puede subir el PDF del grupo.
+        </p>
+      </div>
+
+      <!-- No Leader Warning Alert -->
+      <div id="no-leader-alert-desktop" role="alert" class="hidden flex items-center gap-md p-lg rounded-lg bg-warning-container border border-warning text-on-warning-container">
+        <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">warning</span>
+        <p class="font-body text-body-md text-on-warning-container" data-design-text-token="body-md">
+          Tu grupo aún no tiene líder. El equipo de LoveRoots lo asignará pronto.
+        </p>
+      </div>
+
+      <!-- Drag & Drop Zone + Uploading Progress (Leader Only) -->
+      <section id="upload-zone-desktop" class="bg-primary-container border-2 border-dashed border-primary rounded-lg p-xl flex flex-col items-center text-center gap-md">
+        <div class="w-14 h-14 rounded-full bg-surface text-on-surface flex items-center justify-center" aria-hidden="true">
+          <span class="material-symbols-outlined text-[30px]">picture_as_pdf</span>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-md text-on-primary-container" data-design-text-token="headline-md">
+            Sube el PDF de tu grupo (máx. 10 MB)
+          </h2>
+          <p class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">
+            Como líder del Grupo 4, puedes subir o reemplazar el archivo antes del cierre.
+          </p>
+        </div>
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-xl py-sm rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-surface whitespace-nowrap">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg">Elegir PDF</span>
+        </button>
+
+        <!-- Uploading Progress Bar -->
+        <div class="w-full bg-surface rounded-lg p-md flex flex-col gap-xs text-left">
+          <div class="flex items-center justify-between gap-md">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Subiendo Proyecto_Grupo4.pdf...</span>
+            <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">68%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-outline overflow-hidden" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+            <div class="h-full w-[68%] rounded-full bg-primary"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Uploaded File Card -->
+      <section id="uploaded-section-desktop" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Archivo entregado</h2>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            Entregado
+          </span>
+        </div>
+
+        <article class="bg-surface-container border border-outline rounded-lg p-lg flex items-center justify-between gap-lg">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-12 h-12 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[26px]">picture_as_pdf</span>
+            </div>
+            <div class="flex flex-col gap-xs min-w-0">
+              <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Proyecto_Grupo4_2027.pdf</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">4.2 MB · Subido por Ana López, 12 ene 3:40 PM</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg hover:bg-primary-container whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Ver</span>
+            </button>
+            <!-- COMPONENT: button-primary -->
+            <button id="replace-btn-desktop" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+              <span data-design-text-token="label-lg">Reemplazar</span>
+            </button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.role-tab-desktop');
+      var badge = document.getElementById('leader-badge-desktop');
+      var memberAlert = document.getElementById('member-alert-desktop');
+      var noLeaderAlert = document.getElementById('no-leader-alert-desktop');
+      var uploadZone = document.getElementById('upload-zone-desktop');
+      var uploadedSec = document.getElementById('uploaded-section-desktop');
+      var replaceBtn = document.getElementById('replace-btn-desktop');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var role = tab.getAttribute('data-role');
+          tabs.forEach(function (t) {
+            t.classList.remove('bg-accent-container', 'text-on-accent-container');
+            t.classList.add('bg-surface-container', 'border', 'border-outline', 'text-on-surface');
+          });
+          tab.classList.remove('bg-surface-container', 'border', 'border-outline', 'text-on-surface');
+          tab.classList.add('bg-accent-container', 'text-on-accent-container');
+
+          badge.classList.toggle('hidden', role !== 'leader');
+          memberAlert.classList.toggle('hidden', role !== 'member');
+          noLeaderAlert.classList.toggle('hidden', role !== 'none');
+          uploadZone.classList.toggle('hidden', role !== 'leader');
+          uploadedSec.classList.toggle('hidden', role === 'none');
+          replaceBtn.classList.toggle('hidden', role !== 'leader');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

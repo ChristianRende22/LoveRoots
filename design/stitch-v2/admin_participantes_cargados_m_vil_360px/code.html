@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveRoots Admin — Participantes cargados (Móvil)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6EC6E9',
+        'on-primary': '#1F2937',
+        'primary-container': '#BDECF6',
+        'on-primary-container': '#1F2937',
+        'success': '#8FD694',
+        'on-success': '#1F2937',
+        'success-container': '#D0F4C2',
+        'on-success-container': '#1F2937',
+        'error': '#F48CA5',
+        'on-error': '#1F2937',
+        'error-container': '#FFD1DC',
+        'on-error-container': '#1F2937',
+        'warning': '#FFCF90',
+        'on-warning': '#1F2937',
+        'warning-container': '#FFF1CC',
+        'on-warning-container': '#1F2937',
+        'accent': '#C7A9F7',
+        'on-accent': '#1F2937',
+        'accent-container': '#E5D4FF',
+        'on-accent-container': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'surface-container': '#F9FAFB',
+        'on-surface-variant': '#4B5563',
+        'outline': '#94A3B8',
+        'outline-variant': '#94A3B8',
+        'input-border': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible, [tabindex]:focus-visible { outline: 2px solid #1F2937 !important; outline-offset: 2px !important; }
+    input[type="checkbox"]:checked { background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%231F2937' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e") !important; border-color: #1F2937 !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Admin Mobile Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="w-full px-md py-sm flex items-center justify-between gap-sm">
+        <a href="#eventos" class="inline-flex items-center gap-xs min-h-[44px] text-on-surface">
+          <span class="font-headline text-headline-md-mobile text-on-surface" data-design-text-token="headline-md-mobile">LoveRoots</span>
+          <span class="text-[20px] leading-none" aria-hidden="true">🌱</span>
+        </a>
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-md hover:bg-primary-container whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Cerrar sesión</span>
+        </button>
+      </div>
+      <div class="px-md pb-sm pt-xs border-t border-outline/60 flex items-center justify-between">
+        <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Admin: <strong class="font-label text-on-surface">Valeria Gómez</strong></span>
+        <span class="inline-flex items-center px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-md" data-design-text-token="label-md">Admin</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-md py-lg flex flex-col gap-md">
+      <section class="flex flex-col items-start gap-sm">
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">
+          Reclutamiento Enero 2027
+        </h1>
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center px-md py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-md" data-design-text-token="label-md">Borrador</span>
+          <span class="inline-flex items-center px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums" data-design-text-token="label-md">108 participantes</span>
+        </div>
+      </section>
+
+      <!-- Add Participant CTA -->
+      <!-- COMPONENT: button-primary -->
+      <button id="open-add-modal-mobile" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container whitespace-nowrap">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+        <span data-design-text-token="label-lg">Agregar participante</span>
+      </button>
+
+      <!-- Search & Group Filter -->
+      <section class="flex flex-col gap-sm">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-md pointer-events-none" aria-hidden="true">search</span>
+          <input id="search-loaded-mobile" type="search" placeholder="Buscar por nombre o carnet..." aria-label="Buscar por nombre o carnet" class="w-full min-h-[44px] pl-2xl pr-md py-sm rounded-lg bg-surface-container border border-outline-variant font-body text-body-md text-on-surface">
+        </div>
+        <select id="group-loaded-mobile" aria-label="Filtrar por grupo" class="w-full min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline-variant font-label text-label-md text-on-surface">
+          <option value="all">Todos los grupos (14)</option>
+          <option value="Grupo 1">Grupo 1</option>
+          <option value="Grupo 4">Grupo 4</option>
+        </select>
+      </section>
+
+      <!-- Table -->
+      <section class="bg-surface-container border border-outline rounded-lg overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[540px]">
+          <thead>
+            <tr class="border-b border-outline bg-surface">
+              <th class="py-sm px-md font-label text-label-md text-on-surface-variant">Carnet</th>
+              <th class="py-sm px-md font-label text-label-md text-on-surface-variant">Nombre</th>
+              <th class="py-sm px-md font-label text-label-md text-on-surface-variant">Grupo</th>
+              <th class="py-sm px-md font-label text-label-md text-on-surface-variant">Vinculado</th>
+              <th class="py-sm px-md font-label text-label-md text-on-surface-variant text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline">
+            <tr class="loaded-row-mobile" data-name="ana lópez 20230418" data-group="Grupo 4" data-leader="true">
+              <td class="py-sm px-md font-body text-body-md text-on-surface tabular-nums">20230418</td>
+              <td class="py-sm px-md font-title text-title-md text-on-surface">
+                <span class="inline-flex items-center gap-xs whitespace-nowrap">
+                  <span>Ana López</span>
+                  <span class="leader-crown inline-flex items-center justify-center w-6 h-6 rounded-full bg-warning-container" title="Líder del grupo" aria-label="Líder del grupo">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#FFCF90" stroke="#1F2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 18h20v2H2zM3 16l2-9 5 4 2-6 2 6 5-4 2 9H3z"></path>
+                    </svg>
+                  </span>
+                </span>
+              </td>
+              <td class="py-sm px-md font-body text-body-md text-on-surface-variant whitespace-nowrap">Grupo 4</td>
+              <td class="py-sm px-md"><span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Sí</span></td>
+              <td class="py-sm px-md text-right">
+                <div class="inline-flex items-center gap-xs">
+                  <button type="button" class="min-h-[44px] px-sm rounded-lg bg-surface border border-outline font-label text-label-md text-on-surface">Editar</button>
+                  <button type="button" class="min-h-[44px] px-sm rounded-lg bg-surface border border-outline font-label text-label-md text-on-surface whitespace-nowrap">Cambiar grupo</button>
+                  <div class="relative inline-block text-left">
+                    <button type="button" class="row-menu-btn-mobile inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg bg-surface border border-outline text-on-surface" aria-label="Más acciones para Ana López" aria-haspopup="menu" aria-expanded="false">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                    </button>
+                    <div class="row-menu-mobile hidden absolute right-0 top-full mt-xs z-30 min-w-[190px] bg-surface border border-outline rounded-lg p-xs shadow-sm" role="menu">
+                      <button type="button" class="mark-leader-btn-mobile w-full min-h-[44px] px-md py-sm rounded-md text-left font-label text-label-md text-on-surface hover:bg-accent-container flex items-center gap-sm whitespace-nowrap" role="menuitem" data-person="Ana López" data-group="Grupo 4" data-current-leader="Ana López">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+                        <span>Marcar como líder</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr class="loaded-row-mobile" data-name="carlos pérez 20230509" data-group="Grupo 4" data-leader="false">
+              <td class="py-sm px-md font-body text-body-md text-on-surface tabular-nums">20230509</td>
+              <td class="py-sm px-md font-title text-title-md text-on-surface">
+                <span class="inline-flex items-center gap-xs whitespace-nowrap">
+                  <span>Carlos Pérez</span>
+                </span>
+              </td>
+              <td class="py-sm px-md font-body text-body-md text-on-surface-variant whitespace-nowrap">Grupo 4</td>
+              <td class="py-sm px-md"><span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Sí</span></td>
+              <td class="py-sm px-md text-right">
+                <div class="inline-flex items-center gap-xs">
+                  <button type="button" class="min-h-[44px] px-sm rounded-lg bg-surface border border-outline font-label text-label-md text-on-surface">Editar</button>
+                  <button type="button" class="min-h-[44px] px-sm rounded-lg bg-surface border border-outline font-label text-label-md text-on-surface whitespace-nowrap">Cambiar grupo</button>
+                  <div class="relative inline-block text-left">
+                    <button type="button" class="row-menu-btn-mobile inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg bg-surface border border-outline text-on-surface" aria-label="Más acciones para Carlos Pérez" aria-haspopup="menu" aria-expanded="false">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                    </button>
+                    <div class="row-menu-mobile hidden absolute right-0 top-full mt-xs z-30 min-w-[190px] bg-surface border border-outline rounded-lg p-xs shadow-sm" role="menu">
+                      <button type="button" class="mark-leader-btn-mobile w-full min-h-[44px] px-md py-sm rounded-md text-left font-label text-label-md text-on-surface hover:bg-accent-container flex items-center gap-sm whitespace-nowrap" role="menuitem" data-person="Carlos Pérez" data-group="Grupo 4" data-current-leader="Ana López">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+                        <span>Marcar como líder</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr class="loaded-row-mobile" data-name="camila rojas 20230112" data-group="Grupo 4" data-leader="false">
+              <td class="py-sm px-md font-body text-body-md text-on-surface tabular-nums">20230112</td>
+              <td class="py-sm px-md font-title text-title-md text-on-surface">
+                <span class="inline-flex items-center gap-xs whitespace-nowrap">
+                  <span>Camila Rojas</span>
+                </span>
+              </td>
+              <td class="py-sm px-md font-body text-body-md text-on-surface-variant whitespace-nowrap">Grupo 4</td>
+              <td class="py-sm px-md"><span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">No</span></td>
+              <td class="py-sm px-md text-right">
+                <div class="inline-flex items-center gap-xs">
+                  <button type="button" class="min-h-[44px] px-sm rounded-lg bg-surface border border-outline font-label text-label-md text-on-surface">Editar</button>
+                  <button type="button" class="min-h-[44px] px-sm rounded-lg bg-surface border border-outline font-label text-label-md text-on-surface whitespace-nowrap">Cambiar grupo</button>
+                  <div class="relative inline-block text-left">
+                    <button type="button" class="row-menu-btn-mobile inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg bg-surface border border-outline text-on-surface" aria-label="Más acciones para Camila Rojas" aria-haspopup="menu" aria-expanded="false">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                    </button>
+                    <div class="row-menu-mobile hidden absolute right-0 top-full mt-xs z-30 min-w-[190px] bg-surface border border-outline rounded-lg p-xs shadow-sm" role="menu">
+                      <button type="button" class="mark-leader-btn-mobile w-full min-h-[44px] px-md py-sm rounded-md text-left font-label text-label-md text-on-surface hover:bg-accent-container flex items-center gap-sm whitespace-nowrap" role="menuitem" data-person="Camila Rojas" data-group="Grupo 4" data-current-leader="Ana López">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+                        <span>Marcar como líder</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr class="loaded-row-mobile" data-name="sebastián mora 20220891" data-group="Grupo 1" data-leader="true">
+              <td class="py-sm px-md font-body text-body-md text-on-surface tabular-nums">20220891</td>
+              <td class="py-sm px-md font-title text-title-md text-on-surface">
+                <span class="inline-flex items-center gap-xs whitespace-nowrap">
+                  <span>Sebastián Mora</span>
+                  <span class="leader-crown inline-flex items-center justify-center w-6 h-6 rounded-full bg-warning-container" title="Líder del grupo" aria-label="Líder del grupo">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="#FFCF90" stroke="#1F2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 18h20v2H2zM3 16l2-9 5 4 2-6 2 6 5-4 2 9H3z"></path>
+                    </svg>
+                  </span>
+                </span>
+              </td>
+              <td class="py-sm px-md font-body text-body-md text-on-surface-variant whitespace-nowrap">Grupo 1</td>
+              <td class="py-sm px-md"><span class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Sí</span></td>
+              <td class="py-sm px-md text-right">
+                <div class="inline-flex items-center gap-xs">
+                  <button type="button" class="min-h-[44px] px-sm rounded-lg bg-surface border border-outline font-label text-label-md text-on-surface">Editar</button>
+                  <button type="button" class="min-h-[44px] px-sm rounded-lg bg-surface border border-outline font-label text-label-md text-on-surface whitespace-nowrap">Cambiar grupo</button>
+                  <div class="relative inline-block text-left">
+                    <button type="button" class="row-menu-btn-mobile inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg bg-surface border border-outline text-on-surface" aria-label="Más acciones para Sebastián Mora" aria-haspopup="menu" aria-expanded="false">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                    </button>
+                    <div class="row-menu-mobile hidden absolute right-0 top-full mt-xs z-30 min-w-[190px] bg-surface border border-outline rounded-lg p-xs shadow-sm" role="menu">
+                      <button type="button" class="mark-leader-btn-mobile w-full min-h-[44px] px-md py-sm rounded-md text-left font-label text-label-md text-on-surface hover:bg-accent-container flex items-center gap-sm whitespace-nowrap" role="menuitem" data-person="Sebastián Mora" data-group="Grupo 1" data-current-leader="Sebastián Mora">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+                        <span>Marcar como líder</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- Add Participant Modal -->
+    <div id="add-modal-mobile" class="hidden fixed inset-0 z-40 bg-on-surface/40 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="add-modal-title-mobile">
+      <div class="w-full max-w-[360px] bg-surface border border-outline rounded-lg p-lg flex flex-col gap-md">
+        <h2 id="add-modal-title-mobile" class="font-headline text-headline-md-mobile text-on-surface">Agregar participante</h2>
+        <div class="flex flex-col gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Carnet (8 dígitos)</span>
+            <input type="text" inputmode="numeric" maxlength="8" placeholder="20230512" class="min-h-[44px] px-md rounded-lg bg-surface-container border border-outline-variant text-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Nombre completo</span>
+            <input type="text" placeholder="Ej. Sofía Méndez" class="min-h-[44px] px-md rounded-lg bg-surface-container border border-outline-variant text-on-surface">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Grupo</span>
+            <select class="min-h-[44px] px-md rounded-lg bg-surface-container border border-outline-variant text-on-surface">
+              <option>Grupo 1</option>
+              <option>Grupo 2</option>
+              <option>Grupo 3</option>
+              <option selected>Grupo 4</option>
+            </select>
+          </label>
+        </div>
+        <div class="flex flex-col gap-sm pt-xs">
+          <button type="button" class="w-full min-h-[44px] rounded-lg bg-primary text-on-primary font-label text-label-lg">Guardar participante</button>
+          <button id="close-add-modal-mobile" type="button" class="w-full min-h-[44px] rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Leader Modal -->
+    <div id="leader-modal-mobile" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-md" role="dialog" aria-modal="true" aria-labelledby="leader-modal-title-mobile">
+      <div class="w-full max-w-[360px] bg-surface border border-outline rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-warning-container shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#FFCF90" stroke="#1F2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 18h20v2H2zM3 16l2-9 5 4 2-6 2 6 5-4 2 9H3z"></path>
+            </svg>
+          </span>
+          <h2 id="leader-modal-title-mobile" class="font-headline text-headline-md-mobile text-on-surface">Cambiar líder del grupo</h2>
+        </div>
+        <p id="leader-modal-text-mobile" class="font-body text-body-md text-on-surface">
+          ¿Hacer a Carlos Pérez líder del Grupo 4? Ana López dejará de ser líder.
+        </p>
+        <div class="grid grid-cols-2 gap-sm pt-xs">
+          <button id="cancel-leader-modal-mobile" type="button" class="min-h-[44px] rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg whitespace-nowrap">Cancelar</button>
+          <button id="confirm-leader-modal-mobile" type="button" class="min-h-[44px] rounded-lg bg-primary text-on-primary font-label text-label-lg whitespace-nowrap">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('open-add-modal-mobile');
+      var closeBtn = document.getElementById('close-add-modal-mobile');
+      var modal = document.getElementById('add-modal-mobile');
+      if (openBtn && modal) openBtn.addEventListener('click', function () { modal.classList.remove('hidden'); });
+      if (closeBtn && modal) closeBtn.addEventListener('click', function () { modal.classList.add('hidden'); });
+
+      var menuBtns = document.querySelectorAll('.row-menu-btn-mobile');
+      var menus = document.querySelectorAll('.row-menu-mobile');
+      var leaderModal = document.getElementById('leader-modal-mobile');
+      var leaderModalText = document.getElementById('leader-modal-text-mobile');
+      var cancelLeaderBtn = document.getElementById('cancel-leader-modal-mobile');
+      var confirmLeaderBtn = document.getElementById('confirm-leader-modal-mobile');
+
+      function closeMenus() {
+        menus.forEach(function (m) { m.classList.add('hidden'); });
+        menuBtns.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      }
+
+      menuBtns.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var menu = btn.parentElement.querySelector('.row-menu-mobile');
+          var isOpen = menu && !menu.classList.contains('hidden');
+          closeMenus();
+          if (menu && !isOpen) {
+            menu.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', closeMenus);
+
+      document.querySelectorAll('.mark-leader-btn-mobile').forEach(function (item) {
+        item.addEventListener('click', function (e) {
+          e.stopPropagation();
+          closeMenus();
+          var person = item.getAttribute('data-person');
+          var group = item.getAttribute('data-group');
+          var currentLeader = item.getAttribute('data-current-leader');
+          if (leaderModalText) {
+            leaderModalText.textContent = '¿Hacer a ' + person + ' líder del ' + group + '? ' + currentLeader + ' dejará de ser líder.';
+          }
+          if (leaderModal) leaderModal.classList.remove('hidden');
+        });
+      });
+
+      if (cancelLeaderBtn && leaderModal) {
+        cancelLeaderBtn.addEventListener('click', function () { leaderModal.classList.add('hidden'); });
+      }
+      if (confirmLeaderBtn && leaderModal) {
+        confirmLeaderBtn.addEventListener('click', function () { leaderModal.classList.add('hidden'); });
+      }
+    })();
+  </script>
+
+
+</body></html>

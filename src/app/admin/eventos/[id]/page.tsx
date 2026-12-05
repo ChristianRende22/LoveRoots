@@ -1,0 +1,60 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
+import { estadoDeFase } from '@/modules/eventos/domain/fase';
+import { obtenerContenedor, obtenerUsuarioActual } from '@/server/contenedor';
+import { Tarjeta } from '@/shared/ui/tarjeta';
+import { TablaParticipantes } from './tabla-participantes';
+
+export const metadata: Metadata = { title: 'Participantes del evento' };
+
+type Props = { params: Promise<{ id: string }> };
+
+export default function PaginaParticipantes({ params }: Props) {
+  return (
+    <Suspense fallback={<p className="text-ink-muted">Cargando participantes…</p>}>
+      <Participantes params={params} />
+    </Suspense>
+  );
+}
+
+async function Participantes({ params }: Props) {
+  const { id } = await params;
+  const [{ eventos, gestion }, usuario] = await Promise.all([
+    obtenerContenedor(),
+    obtenerUsuarioActual(),
+  ]);
+  const evento = await eventos.obtener(id);
+  if (!evento) notFound();
+  const fase = estadoDeFase(evento.fase);
+  const lista = await gestion.listar(id);
+
+  return (
+    <Tarjeta className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-title font-bold">Participantes ({lista.length})</h2>
+        {fase.permiteImportar && (
+          <Link
+            href={`/admin/eventos/${evento.id}/importar`}
+            className="border-campo inline-flex min-h-11 items-center rounded-lg border px-5 text-sm font-bold"
+          >
+            {lista.length === 0 ? 'Importar participantes' : 'Re-importar lista'}
+          </Link>
+        )}
+      </div>
+      {lista.length === 0 ? (
+        <p className="text-ink-muted">
+          Aún no hay participantes. Importa el Excel o CSV con carnet, nombre y grupo.
+        </p>
+      ) : (
+        <TablaParticipantes
+          eventoId={evento.id}
+          lista={lista}
+          editable={evento.fase !== 'cerrado'}
+          esDueno={usuario?.rol === 'dueno'}
+        />
+      )}
+    </Tarjeta>
+  );
+}

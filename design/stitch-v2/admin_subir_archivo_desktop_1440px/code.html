@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveRoots Admin — Subir archivo (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6EC6E9',
+        'on-primary': '#1F2937',
+        'primary-container': '#BDECF6',
+        'on-primary-container': '#1F2937',
+        'success': '#8FD694',
+        'on-success': '#1F2937',
+        'success-container': '#D0F4C2',
+        'on-success-container': '#1F2937',
+        'error': '#F48CA5',
+        'on-error': '#1F2937',
+        'error-container': '#FFD1DC',
+        'on-error-container': '#1F2937',
+        'warning': '#FFCF90',
+        'on-warning': '#1F2937',
+        'warning-container': '#FFF1CC',
+        'on-warning-container': '#1F2937',
+        'accent': '#C7A9F7',
+        'on-accent': '#1F2937',
+        'accent-container': '#E5D4FF',
+        'on-accent-container': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'surface-container': '#F9FAFB',
+        'on-surface-variant': '#4B5563',
+        'outline': '#94A3B8',
+        'outline-variant': '#94A3B8',
+        'input-border': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible, [tabindex]:focus-visible { outline: 2px solid #1F2937 !important; outline-offset: 2px !important; }
+    input[type="checkbox"]:checked { background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%231F2937' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e") !important; border-color: #1F2937 !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="w-full px-xl py-md flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="#eventos" class="inline-flex items-center gap-sm min-h-[44px] text-on-surface rounded-lg">
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">LoveRoots</span>
+            <span class="text-[22px] leading-none" aria-hidden="true">🌱</span>
+          </a>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-md" data-design-text-token="label-md">Admin</span>
+        </div>
+
+        <div class="flex items-center gap-lg">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center font-label text-label-md" aria-hidden="true">
+              <span data-design-text-token="label-md">VG</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Valeria Gómez</span>
+          </div>
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm rounded-lg bg-surface-container border border-outline text-on-surface font-label text-label-lg hover:bg-primary-container whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Cerrar sesión</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Shell -->
+    <div class="flex-1 flex flex-col lg:flex-row">
+      <aside class="w-full lg:w-[260px] shrink-0 bg-surface-container border-b lg:border-b-0 lg:border-r border-outline p-lg flex flex-col gap-sm">
+        <nav aria-label="Navegación de administrador" class="flex flex-col gap-xs">
+          <a href="#eventos" class="min-h-[44px] px-md py-sm rounded-lg text-on-surface hover:bg-surface font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-lg">Eventos</span>
+          </a>
+          <a href="#participantes" class="min-h-[44px] px-md py-sm rounded-lg bg-accent-container text-on-accent-container font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Participantes</span>
+          </a>
+          <a href="#resultados" class="min-h-[44px] px-md py-sm rounded-lg text-on-surface hover:bg-surface font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Resultados</span>
+          </a>
+          <a href="#ranking" class="min-h-[44px] px-md py-sm rounded-lg text-on-surface hover:bg-surface font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+            <span data-design-text-token="label-lg">Ranking y CSV</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-xl max-w-[1140px] flex flex-col gap-xl">
+        <!-- Event Header -->
+        <div class="flex flex-col gap-sm">
+          <span class="inline-flex items-center gap-xs font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            Reclutamiento Enero 2027 / Participantes / Importar
+          </span>
+          <div class="flex flex-wrap items-center gap-md">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Reclutamiento Enero 2027</h1>
+            <span class="inline-flex items-center px-md py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-md" data-design-text-token="label-md">Borrador</span>
+          </div>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <section class="bg-primary-container border-2 border-dashed border-primary rounded-lg p-2xl flex flex-col items-center text-center gap-lg">
+          <div class="w-16 h-16 rounded-full bg-surface text-on-surface flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-[32px]">cloud_upload</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-md text-on-primary-container" data-design-text-token="headline-md">
+              Arrastra tu archivo .xlsx o .csv aquí
+            </h2>
+            <p class="font-body text-body-lg text-on-primary-container" data-design-text-token="body-lg">
+              Tamaño máximo 5 MB · Hasta 500 participantes por carga
+            </p>
+          </div>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-xl py-sm rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-surface whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Elegir archivo</span>
+          </button>
+        </section>
+
+        <!-- Format Card -->
+        <section class="bg-surface-container border border-outline rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Formato del archivo (3 columnas)</h3>
+            <a href="#plantilla" class="inline-flex items-center gap-xs min-h-[44px] font-label text-label-lg text-on-surface underline underline-offset-4">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Descargar plantilla</span>
+            </a>
+          </div>
+          <div class="bg-surface border border-outline rounded-lg p-md">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline">
+                  <th class="py-sm px-md font-label text-label-md text-on-surface" data-design-text-token="label-md">carnet (8 dígitos)</th>
+                  <th class="py-sm px-md font-label text-label-md text-on-surface" data-design-text-token="label-md">nombre</th>
+                  <th class="py-sm px-md font-label text-label-md text-on-surface" data-design-text-token="label-md">grupo</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr>
+                  <td class="py-sm px-md font-body text-body-md text-on-surface-variant tabular-nums">20230418</td>
+                  <td class="py-sm px-md font-body text-body-md text-on-surface-variant">Ana López</td>
+                  <td class="py-sm px-md font-body text-body-md text-on-surface-variant tabular-nums">4</td>
+                </tr>
+                <tr>
+                  <td class="py-sm px-md font-body text-body-md text-on-surface-variant tabular-nums">20230112</td>
+                  <td class="py-sm px-md font-body text-body-md text-on-surface-variant">Camila Rojas</td>
+                  <td class="py-sm px-md font-body text-body-md text-on-surface-variant tabular-nums">4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

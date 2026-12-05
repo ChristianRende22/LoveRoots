@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens del design system de Stitch (design/stitch/loveroots_design_system.md).
+ * Tailwind v4 genera las clases desde aquí: bg-primary, text-ink, border-campo, rounded-lg, etc.
+ *
+ * Regla de oro del sistema: el texto SIEMPRE es oscuro (ink), nunca blanco sobre pastel.
+ */
+@theme {
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  /* Pares fuerte / claro de la paleta LoveRoots */
+  --color-primary: #6ec6e9;
+  --color-primary-container: #bdecf6;
+  --color-success: #8fd694;
+  --color-success-container: #d0f4c2;
+  --color-error: #f48ca5;
+  --color-error-container: #ffd1dc;
+  --color-warning: #ffcf90;
+  --color-warning-container: #fff1cc;
+  --color-accent: #c7a9f7;
+  --color-accent-container: #e5d4ff;
+
+  /* Texto */
+  --color-ink: #1f2937; /* principal: 7.6:1 sobre primary, 14.7:1 sobre blanco */
+  --color-ink-muted: #4b5563; /* secundario: 7.2:1 sobre surface-container */
+
+  /* Superficies y bordes */
+  --color-surface: #ffffff;
+  --color-surface-container: #f9fafb;
+  --color-outline: #e5e7eb; /* solo bordes decorativos (tarjetas) */
+  /*
+   * Arreglo de accesibilidad (WCAG 1.4.11): los bordes de controles interactivos
+   * (inputs, pastillas de nota, checkboxes) necesitan 3:1 contra el fondo.
+   * #E5E7EB daba 1.24:1. #6B7280 da 4.8:1.
+   */
+  --color-campo: #6b7280;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --text-display: 2.25rem;
+  --text-display--line-height: 2.75rem;
+  --text-headline: 1.75rem;
+  --text-headline--line-height: 2.25rem;
+  --text-title: 1.125rem;
+  --text-title--line-height: 1.5rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+  }
+
+  /*
+   * Arreglo de accesibilidad: foco visible en TODO elemento enfocable, de una vez.
+   * El export de Stitch tenía 10 pantallas sin ningún estilo de foco.
+   * :focus-visible solo aparece con teclado, no al hacer click.
+   */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* Respeta a quien pidió menos animación en su sistema operativo. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
