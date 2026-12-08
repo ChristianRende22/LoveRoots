@@ -4,7 +4,12 @@ import { useActionState, useEffect, useRef } from 'react';
 import { Alerta } from '@/shared/ui/alerta';
 import { Boton } from '@/shared/ui/boton';
 import { CampoTexto } from '@/shared/ui/campo-texto';
-import { agregarAdministrador, quitarAdministrador, type EstadoAdmin } from './acciones';
+import {
+  agregarAdministrador,
+  cambiarRolDueno,
+  quitarAdministrador,
+  type EstadoAdmin,
+} from './acciones';
 
 export function FormularioAgregarAdmin() {
   const [estado, accion, enviando] = useActionState<EstadoAdmin, FormData>(
@@ -50,6 +55,27 @@ export function FormularioQuitarAdmin({ id }: { id: string }) {
       {estado.error && <Alerta tono="error">{estado.error}</Alerta>}
       <Boton type="submit" variante="peligro" anchoCompleto disabled={enviando}>
         Quitar acceso
+      </Boton>
+    </form>
+  );
+}
+
+/** Confirma "Hacer dueño" o "Volver admin". */
+export function FormularioCambiarRol({ id, hacerDueno }: { id: string; hacerDueno: boolean }) {
+  const [estado, accion, enviando] = useActionState<EstadoAdmin, FormData>(cambiarRolDueno, {});
+  return (
+    <form action={accion} className="flex flex-col gap-3">
+      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="dueno" value={hacerDueno ? 'si' : 'no'} />
+      {estado.error && <Alerta tono="error">{estado.error}</Alerta>}
+      {estado.exito && <Alerta tono="exito">{estado.exito}</Alerta>}
+      <Boton
+        type="submit"
+        variante={hacerDueno ? 'acento' : 'peligro'}
+        anchoCompleto
+        disabled={enviando}
+      >
+        {hacerDueno ? 'Sí, hacer dueño' : 'Sí, volver admin'}
       </Boton>
     </form>
   );

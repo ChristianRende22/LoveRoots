@@ -9,6 +9,10 @@ export function describirAccion(accion: string, detalle: Record<string, unknown>
       return `Agregó a ${t('correo')} como admin`;
     case 'admin.quitar':
       return `Quitó el acceso de ${t('correo')}`;
+    case 'admin.hacer_dueno':
+      return `Hizo dueño a ${t('correo')}`;
+    case 'admin.quitar_dueno':
+      return `Volvió admin a ${t('correo')} (ya no es dueño)`;
     case 'evento.crear':
       return `Creó el evento "${t('nombre')}"`;
     case 'evento.editar':

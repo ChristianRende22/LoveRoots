@@ -6,6 +6,12 @@ describe('describirAccion', () => {
     expect(describirAccion('admin.agregar', { correo: 'a@gmail.com' })).toBe(
       'Agregó a a@gmail.com como admin',
     );
+    expect(describirAccion('admin.hacer_dueno', { correo: 'a@gmail.com' })).toBe(
+      'Hizo dueño a a@gmail.com',
+    );
+    expect(describirAccion('admin.quitar_dueno', { correo: 'a@gmail.com' })).toBe(
+      'Volvió admin a a@gmail.com (ya no es dueño)',
+    );
     expect(describirAccion('correo.recordatorio', { enviados: 3, fallidos: 0 })).toBe(
       'Recordó a pendientes (3 enviados, 0 fallidos)',
     );
