@@ -161,6 +161,7 @@ export interface Database {
       };
       importar_participantes: { Args: { p_evento: string; p_filas: Json }; Returns: number };
       registrar_ingreso_admin: { Args: { p_nombre: string }; Returns: undefined };
+      cambiar_rol_dueno: { Args: { p_id: string; p_es_dueno: boolean }; Returns: undefined };
       guardar_participante: {
         Args: {
           p_evento: string;

@@ -145,6 +145,14 @@ export class AdministradoresEnMemoria implements AdministradorRepository {
   async quitar(id: string) {
     this.lista = this.lista.filter((a) => a.id !== id);
   }
+  async cambiarRolDueno(id: string, esDueno: boolean) {
+    // Imita la regla de la RPC: nunca cero dueños.
+    if (!esDueno && this.lista.filter((a) => a.esDueno && a.id !== id).length === 0) {
+      return err('ULTIMO_DUENO' as const);
+    }
+    this.lista = this.lista.map((a) => (a.id === id ? { ...a, esDueno } : a));
+    return ok(undefined);
+  }
 }
 
 export class GestionParticipantesEnMemoria implements GestionParticipantesRepository {

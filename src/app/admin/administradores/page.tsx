@@ -7,11 +7,11 @@ import { requerirDueno } from '@/server/guardias';
 import { formatearFechaCorta } from '@/shared/lib/fechas';
 import { DialogoConfirmacion } from '@/shared/ui/dialogo-confirmacion';
 import { Tarjeta } from '@/shared/ui/tarjeta';
-import { FormularioAgregarAdmin, FormularioQuitarAdmin } from './formularios';
+import { FormularioAgregarAdmin, FormularioCambiarRol, FormularioQuitarAdmin } from './formularios';
 
 export const metadata: Metadata = { title: 'Administradores' };
 
-/** "Administradores" (diseño v2, solo dueño): lista, agregar, quitar e historial. */
+/** "Administradores" (diseño v2, solo dueño): lista, agregar, quitar, cambiar rol e historial. */
 export default function PaginaAdministradores() {
   return (
     <Suspense fallback={<p className="text-ink-muted">Cargando…</p>}>
@@ -21,12 +21,13 @@ export default function PaginaAdministradores() {
 }
 
 async function Administradores() {
-  await requerirDueno();
+  const yo = await requerirDueno();
   const { admins, db } = await obtenerContenedor();
   const [lista, historial] = await Promise.all([
     admins.listar(),
     listarHistorial(db, { soloAdmins: true, limite: 20 }),
   ]);
+  const unSoloDueno = lista.filter((a) => a.esDueno).length <= 1;
 
   return (
     <>
@@ -79,16 +80,61 @@ async function Administradores() {
                   <td className="p-3">{a.esDueno ? 'Dueño' : 'Admin'}</td>
                   <td className="p-3">{formatearFechaCorta(a.agregadoEn)}</td>
                   <td className="p-3">
-                    {a.esDueno ? (
-                      <span className="sr-only">Sin acciones</span>
-                    ) : (
-                      <DialogoConfirmacion
-                        textoDisparador="Quitar"
-                        titulo="Quitar acceso"
-                        descripcion={`¿Seguro que deseas quitarle el acceso de administrador a ${a.nombre ?? a.correo}?`}
-                      >
-                        <FormularioQuitarAdmin id={a.id} />
-                      </DialogoConfirmacion>
+                    <div className="flex flex-wrap gap-2">
+                      {a.esDueno ? (
+                        <DialogoConfirmacion
+                          textoDisparador="Volver admin"
+                          titulo="Volver admin"
+                          deshabilitado={unSoloDueno}
+                          descripcion={
+                            <>
+                              <span>
+                                {a.correo === yo.correo.toLowerCase()
+                                  ? '¿Seguro que deseas dejar de ser dueño? Perderás acceso a esta pantalla.'
+                                  : `¿Seguro que deseas volver admin a ${a.nombre ?? a.correo}?`}
+                              </span>
+                              <span>
+                                Un admin no puede agregar admins ni eliminar participantes o
+                                eventos.
+                              </span>
+                            </>
+                          }
+                        >
+                          <FormularioCambiarRol id={a.id} hacerDueno={false} />
+                        </DialogoConfirmacion>
+                      ) : (
+                        <>
+                          <DialogoConfirmacion
+                            textoDisparador="Hacer dueño"
+                            titulo="Hacer dueño"
+                            descripcion={
+                              <>
+                                <span>
+                                  ¿Seguro que deseas hacer dueño a {a.nombre ?? a.correo}?
+                                </span>
+                                <span>
+                                  Podrá agregar y quitar admins, cambiar roles y eliminar
+                                  participantes y eventos.
+                                </span>
+                              </>
+                            }
+                          >
+                            <FormularioCambiarRol id={a.id} hacerDueno />
+                          </DialogoConfirmacion>
+                          <DialogoConfirmacion
+                            textoDisparador="Quitar"
+                            titulo="Quitar acceso"
+                            descripcion={`¿Seguro que deseas quitarle el acceso de administrador a ${a.nombre ?? a.correo}?`}
+                          >
+                            <FormularioQuitarAdmin id={a.id} />
+                          </DialogoConfirmacion>
+                        </>
+                      )}
+                    </div>
+                    {a.esDueno && unSoloDueno && (
+                      <p className="text-ink-muted mt-1 text-xs">
+                        Es el único dueño. Haz dueño a otra persona primero.
+                      </p>
                     )}
                   </td>
                 </tr>

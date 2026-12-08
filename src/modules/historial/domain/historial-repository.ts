@@ -12,6 +12,8 @@ export type AccionHistorial =
   | 'participante.eliminar'
   | 'admin.agregar'
   | 'admin.quitar'
+  | 'admin.hacer_dueno'
+  | 'admin.quitar_dueno'
   | 'correo.apertura'
   | 'correo.recordatorio'
   | 'participantes.importar'

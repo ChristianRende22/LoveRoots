@@ -4,6 +4,7 @@ import { leerUsuarioActual } from '@/modules/acceso/infrastructure/supabase-sesi
 import { CambiarFaseEvento } from '@/modules/eventos/application/cambiar-fase-evento';
 import {
   AgregarAdministrador,
+  CambiarRolDueno,
   QuitarAdministrador,
 } from '@/modules/administradores/application/gestionar-administradores';
 import { SupabaseAdministradorRepository } from '@/modules/administradores/infrastructure/supabase-administrador-repository';
@@ -70,6 +71,7 @@ export const obtenerContenedor = cache(async () => {
     cambiarFaseEvento: new CambiarFaseEvento(eventos, historial),
     agregarAdministrador: new AgregarAdministrador(admins, historial),
     quitarAdministrador: new QuitarAdministrador(admins, historial),
+    cambiarRolDueno: new CambiarRolDueno(admins, historial),
     guardarParticipante: new GuardarParticipante(eventos, gestion, historial),
     eliminarParticipante: new EliminarParticipante(gestion, historial),
     asignarLider: new AsignarLider(gestion, historial),

@@ -1,4 +1,8 @@
-import type { ErrorAgregarAdmin, ErrorQuitarAdmin } from '../application/gestionar-administradores';
+import type {
+  ErrorAgregarAdmin,
+  ErrorCambiarRol,
+  ErrorQuitarAdmin,
+} from '../application/gestionar-administradores';
 
 export const MENSAJES_AGREGAR_ADMIN: Record<ErrorAgregarAdmin, string> = {
   CORREO_INVALIDO: 'Escribe un correo válido, por ejemplo nombre@gmail.com.',
@@ -9,5 +13,11 @@ export const MENSAJES_AGREGAR_ADMIN: Record<ErrorAgregarAdmin, string> = {
 
 export const MENSAJES_QUITAR_ADMIN: Record<ErrorQuitarAdmin, string> = {
   NO_EXISTE: 'Ese admin ya no existe.',
-  ES_DUENO: 'No se puede quitar el acceso a un dueño desde la app.',
+  ES_DUENO: 'Primero vuelve admin a este dueño y después quítale el acceso.',
+};
+
+export const MENSAJES_CAMBIAR_ROL: Record<ErrorCambiarRol, string> = {
+  NO_EXISTE: 'Ese admin ya no existe.',
+  SIN_CAMBIO: 'Ya tiene ese rol.',
+  ULTIMO_DUENO: 'Tiene que quedar al menos un dueño. Haz dueño a otra persona primero.',
 };

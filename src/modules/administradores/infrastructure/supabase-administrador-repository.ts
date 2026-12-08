@@ -5,6 +5,7 @@ import type {
   Administrador,
   AdministradorRepository,
   ErrorAgregarRepo,
+  ErrorCambiarRolRepo,
 } from '../domain/administrador';
 
 interface FilaAdmin {
@@ -30,7 +31,10 @@ function aAdministrador(f: FilaAdmin): Administrador {
   };
 }
 
-/** Repository + Data Mapper. Insertar y borrar solo lo permiten las políticas admin_insert/admin_delete (dueños). */
+/**
+ * Repository + Data Mapper. Insertar y borrar solo lo permiten las políticas admin_insert/admin_delete
+ * (dueños). El rol de dueño solo cambia por la RPC cambiar_rol_dueno.
+ */
 export class SupabaseAdministradorRepository implements AdministradorRepository {
   constructor(private readonly db: ClienteSupabase) {}
 
@@ -82,5 +86,15 @@ export class SupabaseAdministradorRepository implements AdministradorRepository 
       .select('id');
     if (error) throw new Error(error.message);
     if (data.length === 0) throw new Error('No se pudo quitar el acceso (¿sin permiso?).');
+  }
+
+  /** RPC cambiar_rol_dueno: valida que quien llama sea dueño y que no queden cero dueños. */
+  async cambiarRolDueno(id: string, esDueno: boolean): Promise<Result<void, ErrorCambiarRolRepo>> {
+    const { error } = await this.db.rpc('cambiar_rol_dueno', { p_id: id, p_es_dueno: esDueno });
+    if (error) {
+      if (error.message.includes('ULTIMO_DUENO')) return err('ULTIMO_DUENO');
+      throw new Error(error.message);
+    }
+    return ok(undefined);
   }
 }

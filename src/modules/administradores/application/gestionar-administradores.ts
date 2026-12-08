@@ -6,10 +6,12 @@ import {
   type Administrador,
   type AdministradorRepository,
   type ErrorAgregarRepo,
+  type ErrorCambiarRolRepo,
 } from '../domain/administrador';
 
 export type ErrorAgregarAdmin = 'CORREO_INVALIDO' | 'CARNET_INVALIDO' | ErrorAgregarRepo;
 export type ErrorQuitarAdmin = 'NO_EXISTE' | 'ES_DUENO';
+export type ErrorCambiarRol = 'NO_EXISTE' | 'SIN_CAMBIO' | ErrorCambiarRolRepo;
 
 /**
  * Caso de uso: dar acceso de admin (solo dueños; lo revisa el server action y la política RLS).
@@ -61,5 +63,40 @@ export class QuitarAdministrador {
       detalle: { correo: admin.correo },
     });
     return ok(undefined);
+  }
+}
+
+/**
+ * Caso de uso: hacer dueño a un admin, o volver admin a un dueño (solo dueños; lo revisa el
+ * server action y la RPC). NUEVO-03 habla de "los dueños", sin límite de cantidad.
+ * Regla: nunca cero dueños. Se revisa aquí para dar un buen mensaje, pero quien manda es la
+ * base: la RPC bloquea las filas, así dos dueños no se quitan el rol uno al otro a la vez.
+ */
+export class CambiarRolDueno {
+  constructor(
+    private readonly admins: AdministradorRepository,
+    private readonly historial: HistorialRepository,
+  ) {}
+
+  async ejecutar(entrada: {
+    id: string;
+    esDueno: boolean;
+  }): Promise<Result<Administrador, ErrorCambiarRol>> {
+    const admin = await this.admins.obtener(entrada.id);
+    if (!admin) return err('NO_EXISTE');
+    if (admin.esDueno === entrada.esDueno) return err('SIN_CAMBIO');
+    if (!entrada.esDueno) {
+      const duenos = (await this.admins.listar()).filter((a) => a.esDueno).length;
+      if (duenos <= 1) return err('ULTIMO_DUENO');
+    }
+
+    const r = await this.admins.cambiarRolDueno(admin.id, entrada.esDueno);
+    if (!r.ok) return r;
+    await this.historial.registrar({
+      accion: entrada.esDueno ? 'admin.hacer_dueno' : 'admin.quitar_dueno',
+      eventoId: null,
+      detalle: { correo: admin.correo },
+    });
+    return ok({ ...admin, esDueno: entrada.esDueno });
   }
 }

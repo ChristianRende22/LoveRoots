@@ -12,6 +12,8 @@ export interface Administrador {
 }
 
 export type ErrorAgregarRepo = 'CORREO_DUPLICADO' | 'CARNET_DUPLICADO';
+/** La base rechaza dejar la app sin dueños (RPC cambiar_rol_dueno). */
+export type ErrorCambiarRolRepo = 'ULTIMO_DUENO';
 
 export interface AdministradorRepository {
   listar(): Promise<Administrador[]>;
@@ -21,6 +23,7 @@ export interface AdministradorRepository {
     carnet: string;
   }): Promise<Result<Administrador, ErrorAgregarRepo>>;
   quitar(id: string): Promise<void>;
+  cambiarRolDueno(id: string, esDueno: boolean): Promise<Result<void, ErrorCambiarRolRepo>>;
 }
 
 const FORMATO_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
