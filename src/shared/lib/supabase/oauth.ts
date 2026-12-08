@@ -49,3 +49,8 @@ export function reencaminarRetornoOAuth(url: URL): URL | null {
 export function esCookieCodeVerifier(nombre: string): boolean {
   return nombre.startsWith('sb-') && nombre.endsWith('-code-verifier');
 }
+
+/** Cookies de auth de Supabase: sesión (`sb-<ref>-auth-token`, en trozos `.0`, `.1`) y verifiers. */
+export function esCookieAuthSupabase(nombre: string): boolean {
+  return /^sb-.+-auth-token/.test(nombre);
+}

@@ -16,6 +16,11 @@ export async function actualizarSesion(request: NextRequest) {
   const retorno = reencaminarRetornoOAuth(request.nextUrl);
   if (retorno) return NextResponse.redirect(retorno);
 
+  // En el callback NO se toca la sesión. Si el navegador trae una sesión vieja o inválida,
+  // getClaims() la "limpia" y, de paso, borra los code_verifier de PKCE (removeAllPKCEVerifiers):
+  // el callback ya no los encuentra y falla con "PKCE code verifier not found in storage".
+  if (request.nextUrl.pathname.startsWith('/auth/callback')) return NextResponse.next({ request });
+
   let respuesta = NextResponse.next({ request });
 
   const supabase = createServerClient(

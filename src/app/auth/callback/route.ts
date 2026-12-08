@@ -2,7 +2,11 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { env } from '@/shared/config/env';
 import type { Database } from '@/shared/lib/supabase/database.types';
-import { esCookieCodeVerifier, PARAM_MOTIVO_LOGIN } from '@/shared/lib/supabase/oauth';
+import {
+  esCookieAuthSupabase,
+  esCookieCodeVerifier,
+  PARAM_MOTIVO_LOGIN,
+} from '@/shared/lib/supabase/oauth';
 
 type CookiePorGuardar = { name: string; value: string; options: CookieOptions };
 
@@ -68,9 +72,9 @@ export async function GET(request: NextRequest) {
 }
 
 /**
- * Manda a /login avisando el motivo, y borra cualquier code_verifier que haya quedado:
- * uno viejo hace que el siguiente intento falle con "bad_code_verifier". Al reintentar,
- * el navegador guarda uno nuevo.
+ * Manda a /login avisando el motivo y borra TODAS las cookies de auth de Supabase
+ * (sesión vieja y code_verifiers). Si el login falló, lo que haya en el navegador no sirve,
+ * y una sesión vieja o un verifier viejo hacen que el siguiente intento vuelva a fallar.
  */
 function irALogin(request: NextRequest, motivo: string) {
   const url = new URL('/login', request.url);
@@ -78,7 +82,7 @@ function irALogin(request: NextRequest, motivo: string) {
   const respuesta = NextResponse.redirect(url);
   request.cookies
     .getAll()
-    .filter((c) => esCookieCodeVerifier(c.name))
+    .filter((c) => esCookieAuthSupabase(c.name))
     .forEach((c) => respuesta.cookies.set(c.name, '', { path: '/', maxAge: 0 }));
   return respuesta;
 }

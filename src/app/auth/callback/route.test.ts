@@ -132,6 +132,23 @@ describe('GET /auth/callback', () => {
     expect(borrada?.maxAge).toBe(0);
   });
 
+  it('si falla, borra también la sesión vieja para que el reintento empiece limpio', async () => {
+    intercambio.mockResolvedValue({
+      error: {
+        message: 'PKCE code verifier not found in storage',
+        code: 'pkce_code_verifier_not_found',
+      },
+    });
+
+    const res = await GET(
+      pedir('?code=abc', 'sb-proyecto-auth-token.0=viejo; sb-proyecto-auth-token.1=viejo; otra=1'),
+    );
+
+    expect(res.cookies.get('sb-proyecto-auth-token.0')?.maxAge).toBe(0);
+    expect(res.cookies.get('sb-proyecto-auth-token.1')?.maxAge).toBe(0);
+    expect(res.cookies.get('otra')).toBeUndefined();
+  });
+
   it('sin code ni error manda a /login?motivo=sin_codigo', async () => {
     const res = await GET(pedir(''));
     expect(res.headers.get('location')).toBe(

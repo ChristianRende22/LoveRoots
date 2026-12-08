@@ -39,9 +39,15 @@ describe('actualizarSesion', () => {
     expect(res.headers.get('location')).toBeNull();
   });
 
-  it('deja pasar /auth/callback sin sesión', async () => {
-    const res = await actualizarSesion(new NextRequest(`${base}/auth/callback?code=abc`));
+  it('en /auth/callback no toca la sesión (si no, borra el code_verifier de PKCE)', async () => {
+    const res = await actualizarSesion(
+      new NextRequest(`${base}/auth/callback?code=abc`, {
+        headers: { cookie: 'sb-p-auth-token=viejo; sb-p-auth-token-code-verifier=v1' },
+      }),
+    );
     expect(res.headers.get('location')).toBeNull();
+    expect(getClaims).not.toHaveBeenCalled();
+    expect(res.headers.get('set-cookie')).toBeNull();
   });
 
   it('sigue mandando a /login a quien no tiene sesión en una ruta privada', async () => {
