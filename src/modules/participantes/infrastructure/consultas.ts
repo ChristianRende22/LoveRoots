@@ -33,7 +33,11 @@ export async function obtenerMiInscripcion(
 ): Promise<MiInscripcion | null> {
   const { data, error } = await db
     .from('participantes')
-    .select('id, evento_id, aviso_aceptado_en, grupos(numero), eventos(nombre, fase, fecha_limite)')
+    // `grupos!participantes_grupo_id_evento_id_fkey`: hay dos FKs entre participantes y grupos
+    // (el grupo del participante y grupos.lider_id), así que PostgREST necesita saber cuál usar.
+    .select(
+      'id, evento_id, aviso_aceptado_en, grupos!participantes_grupo_id_evento_id_fkey(numero), eventos(nombre, fase, fecha_limite)',
+    )
     .eq('user_id', userId)
     .order('creado_en', { ascending: false })
     .returns<FilaInscripcion[]>();
