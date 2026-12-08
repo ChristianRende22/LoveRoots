@@ -4,7 +4,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(28);
+select plan(29);
 
 -- ---------- Datos de prueba (como superusuario) ----------
 insert into auth.users (id) values
@@ -132,7 +132,9 @@ select throws_ok(
      select evento_id, id, id, 10,10,10,10,10, repeat('a',30), repeat('b',30) from public.participantes $$,
   '42501', null, 'nadie inserta evaluaciones directo, solo por la RPC');
 
-update public.evaluaciones set comunicacion = 10;
+-- Sin GRANT de UPDATE ni política: falla antes de tocar nada (ya no es un no-op silencioso).
+select throws_ok($$ update public.evaluaciones set comunicacion = 10 $$,
+  '42501', null, 'nadie edita evaluaciones directo');
 reset role;
 select is((select max(comunicacion)::int from public.evaluaciones where comunicacion <> 9), 8,
   'una evaluación enviada no se puede editar (RF-13)');
