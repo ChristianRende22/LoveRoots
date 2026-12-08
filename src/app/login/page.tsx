@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { AvisoNavegadorInterno } from './aviso-navegador-interno';
 import { loginDesarrolloActivo } from '@/shared/config/login-desarrollo';
 import { BotonGoogle } from './boton-google';
@@ -19,7 +20,10 @@ export default function PaginaLogin() {
           <h1 className="text-headline font-extrabold">LoveRoots</h1>
           <p className="text-ink-muted">Evaluación entre compañeros</p>
         </div>
-        <BotonGoogle />
+        {/* useSearchParams (para leer ?error=) pide un Suspense en una página estática. */}
+        <Suspense fallback={<BotonGoogleCargando />}>
+          <BotonGoogle />
+        </Suspense>
         <p className="text-ink-muted text-sm">
           Los avisos llegan desde el Gmail de LoveRoots. Si no los ves, revisa tu carpeta de spam.
         </p>
@@ -27,4 +31,8 @@ export default function PaginaLogin() {
       </div>
     </main>
   );
+}
+
+function BotonGoogleCargando() {
+  return <div aria-hidden="true" className="min-h-11 w-full" />;
 }

@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { env } from '@/shared/config/env';
+import { reencaminarRetornoOAuth } from './oauth';
 
 /** Rutas que se ven sin sesión. Todo lo demás exige login (RF-02: atrás no muestra nada sin sesión). */
 const RUTAS_PUBLICAS = ['/login', '/auth/callback'];
@@ -11,6 +12,10 @@ const RUTAS_PUBLICAS = ['/login', '/auth/callback'];
  * servidor (Data Access Layer) y en la base (RLS).
  */
 export async function actualizarSesion(request: NextRequest) {
+  // Un `code` o `error` de Google que cayó fuera del callback (p. ej. en "/") va al callback.
+  const retorno = reencaminarRetornoOAuth(request.nextUrl);
+  if (retorno) return NextResponse.redirect(retorno);
+
   let respuesta = NextResponse.next({ request });
 
   const supabase = createServerClient(
