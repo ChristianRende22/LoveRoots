@@ -2,6 +2,7 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { env } from '@/shared/config/env';
 import type { Database } from '@/shared/lib/supabase/database.types';
+import { esCookieCodeVerifier, PARAM_MOTIVO_LOGIN } from '@/shared/lib/supabase/oauth';
 
 type CookiePorGuardar = { name: string; value: string; options: CookieOptions };
 
@@ -55,7 +56,7 @@ export async function GET(request: NextRequest) {
       codigo: 'code' in error ? error.code : undefined,
       estado: 'status' in error ? error.status : undefined,
       // Sin esta cookie el intercambio PKCE siempre falla: ayuda a distinguir el caso.
-      hayCodeVerifier: request.cookies.getAll().some((c) => c.name.endsWith('-code-verifier')),
+      hayCodeVerifier: request.cookies.getAll().some((c) => esCookieCodeVerifier(c.name)),
     });
     return irALogin(request, 'intercambio');
   }
@@ -66,8 +67,18 @@ export async function GET(request: NextRequest) {
   return respuesta;
 }
 
+/**
+ * Manda a /login avisando el motivo, y borra cualquier code_verifier que haya quedado:
+ * uno viejo hace que el siguiente intento falle con "bad_code_verifier". Al reintentar,
+ * el navegador guarda uno nuevo.
+ */
 function irALogin(request: NextRequest, motivo: string) {
   const url = new URL('/login', request.url);
-  url.searchParams.set('error', motivo);
-  return NextResponse.redirect(url);
+  url.searchParams.set(PARAM_MOTIVO_LOGIN, motivo);
+  const respuesta = NextResponse.redirect(url);
+  request.cookies
+    .getAll()
+    .filter((c) => esCookieCodeVerifier(c.name))
+    .forEach((c) => respuesta.cookies.set(c.name, '', { path: '/', maxAge: 0 }));
+  return respuesta;
 }

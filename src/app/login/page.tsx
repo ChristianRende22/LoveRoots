@@ -20,7 +20,7 @@ export default function PaginaLogin() {
           <h1 className="text-headline font-extrabold">LoveRoots</h1>
           <p className="text-ink-muted">Evaluación entre compañeros</p>
         </div>
-        {/* useSearchParams (para leer ?error=) pide un Suspense en una página estática. */}
+        {/* useSearchParams (para leer ?motivo=) pide un Suspense en una página estática. */}
         <Suspense fallback={<BotonGoogleCargando />}>
           <BotonGoogle />
         </Suspense>

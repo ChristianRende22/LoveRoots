@@ -35,8 +35,8 @@ describe('BotonGoogle', () => {
     );
   });
 
-  it('muestra el error cuando el callback regresa con ?error=', () => {
-    query = 'error=intercambio';
+  it('muestra el error cuando el callback regresa con ?motivo=', () => {
+    query = 'motivo=intercambio';
     render(<BotonGoogle />);
     expect(screen.getByRole('alert')).toHaveTextContent(/no pudimos iniciar tu sesión/i);
   });

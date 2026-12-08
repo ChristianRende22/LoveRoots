@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { mensajeErrorLogin, reencaminarRetornoOAuth, urlCallback } from './oauth';
+import {
+  esCookieCodeVerifier,
+  mensajeErrorLogin,
+  reencaminarRetornoOAuth,
+  urlCallback,
+} from './oauth';
 
 describe('urlCallback', () => {
   it('arma el callback desde el origen real', () => {
@@ -29,8 +34,9 @@ describe('reencaminarRetornoOAuth', () => {
     expect(destino?.searchParams.has('otro')).toBe(false);
   });
 
-  it('no toca el callback mismo ni rutas sin code', () => {
+  it('solo actúa en "/": ni el callback, ni /login, ni rutas sin code', () => {
     expect(reencaminarRetornoOAuth(new URL('https://app.test/auth/callback?code=abc'))).toBeNull();
+    expect(reencaminarRetornoOAuth(new URL('https://app.test/login?error=google'))).toBeNull();
     expect(reencaminarRetornoOAuth(new URL('https://app.test/inicio?x=1'))).toBeNull();
   });
 });
@@ -40,5 +46,13 @@ describe('mensajeErrorLogin', () => {
     expect(mensajeErrorLogin(null)).toBeNull();
     expect(mensajeErrorLogin('google')).toMatch(/Google/);
     expect(mensajeErrorLogin('cualquier-cosa')).toBe(mensajeErrorLogin('intercambio'));
+  });
+});
+
+describe('esCookieCodeVerifier', () => {
+  it('reconoce solo la cookie del verifier de Supabase', () => {
+    expect(esCookieCodeVerifier('sb-abc-auth-token-code-verifier')).toBe(true);
+    expect(esCookieCodeVerifier('sb-abc-auth-token')).toBe(false);
+    expect(esCookieCodeVerifier('otra-code-verifier')).toBe(false);
   });
 });

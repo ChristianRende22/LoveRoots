@@ -80,7 +80,7 @@ describe('GET /auth/callback', () => {
     expect(res.headers.get('cache-control')).toBe('private, no-store');
   });
 
-  it('si el intercambio falla, registra el error real y manda a /login?error=intercambio', async () => {
+  it('si el intercambio falla, registra el error real y manda a /login?motivo=intercambio', async () => {
     intercambio.mockResolvedValue({
       error: {
         message: 'invalid flow state, no valid flow state found',
@@ -92,7 +92,7 @@ describe('GET /auth/callback', () => {
     const res = await GET(pedir('?code=abc'));
 
     expect(res.headers.get('location')).toBe(
-      'https://love-roots-plum.vercel.app/login?error=intercambio',
+      'https://love-roots-plum.vercel.app/login?motivo=intercambio',
     );
     expect(console.error).toHaveBeenCalledWith(
       '[auth/callback] exchangeCodeForSession falló',
@@ -105,7 +105,7 @@ describe('GET /auth/callback', () => {
 
     expect(intercambio).not.toHaveBeenCalled();
     expect(res.headers.get('location')).toBe(
-      'https://love-roots-plum.vercel.app/login?error=google',
+      'https://love-roots-plum.vercel.app/login?motivo=google',
     );
     expect(console.error).toHaveBeenCalledWith(
       '[auth/callback] el proveedor devolvió un error',
@@ -113,10 +113,29 @@ describe('GET /auth/callback', () => {
     );
   });
 
-  it('sin code ni error manda a /login?error=sin_codigo', async () => {
+  it('ante bad_code_verifier borra la cookie del verifier viejo', async () => {
+    intercambio.mockResolvedValue({
+      error: {
+        message: 'code challenge does not match previously saved code verifier',
+        code: 'bad_code_verifier',
+        status: 400,
+      },
+    });
+
+    const res = await GET(pedir('?code=abc', 'sb-proyecto-auth-token-code-verifier=viejo'));
+
+    expect(res.headers.get('location')).toBe(
+      'https://love-roots-plum.vercel.app/login?motivo=intercambio',
+    );
+    const borrada = res.cookies.get('sb-proyecto-auth-token-code-verifier');
+    expect(borrada?.value).toBe('');
+    expect(borrada?.maxAge).toBe(0);
+  });
+
+  it('sin code ni error manda a /login?motivo=sin_codigo', async () => {
     const res = await GET(pedir(''));
     expect(res.headers.get('location')).toBe(
-      'https://love-roots-plum.vercel.app/login?error=sin_codigo',
+      'https://love-roots-plum.vercel.app/login?motivo=sin_codigo',
     );
   });
 });

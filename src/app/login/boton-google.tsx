@@ -3,7 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { crearClienteNavegador } from '@/shared/lib/supabase/client';
-import { mensajeErrorLogin, urlCallback } from '@/shared/lib/supabase/oauth';
+import { mensajeErrorLogin, PARAM_MOTIVO_LOGIN, urlCallback } from '@/shared/lib/supabase/oauth';
 import { Alerta } from '@/shared/ui/alerta';
 import { Boton } from '@/shared/ui/boton';
 
@@ -11,8 +11,8 @@ import { Boton } from '@/shared/ui/boton';
 export function BotonGoogle() {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Si el callback falló, regresa a /login?error=... y aquí se lo decimos a la persona.
-  const errorRetorno = mensajeErrorLogin(useSearchParams().get('error'));
+  // Si el callback falló, regresa a /login?motivo=... y aquí se lo decimos a la persona.
+  const errorRetorno = mensajeErrorLogin(useSearchParams().get(PARAM_MOTIVO_LOGIN));
   const mensaje = error ?? errorRetorno;
 
   async function iniciar() {

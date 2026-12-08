@@ -2,7 +2,13 @@
  * Piezas puras del login con Google, separadas para poder probarlas sin Next ni Supabase.
  */
 
-/** Códigos de error que viajan en `/login?error=...` y el texto que ve la persona. */
+/**
+ * Parámetro con el que el callback le avisa a /login qué falló. NO es `error`: ese nombre es
+ * el que usa Google/Supabase, y el proxy lo reencamina al callback (eso armaba un bucle).
+ */
+export const PARAM_MOTIVO_LOGIN = 'motivo';
+
+/** Códigos que viajan en `/login?motivo=...` y el texto que ve la persona. */
 export const MENSAJES_ERROR_LOGIN: Record<string, string> = {
   google: 'Google no completó el ingreso. Intenta de nuevo.',
   intercambio: 'No pudimos iniciar tu sesión. Intenta de nuevo.',
@@ -21,12 +27,13 @@ export function urlCallback(origen: string): string {
 
 /**
  * Supabase manda a la Site URL ("/") en vez de a /auth/callback cuando el redirectTo
- * no está en su lista permitida. Si llega un `code` o un `error` a otra ruta, lo
- * reencaminamos al callback para no perderlo (antes el proxy lo mandaba a /login sin aviso).
+ * no está en su lista permitida. Si llega un `code` o un `error` a "/", lo reencaminamos
+ * al callback para no perderlo. Solo "/": en cualquier otra ruta (sobre todo /login, a donde
+ * el callback manda cuando falla) reencaminar puede cerrar un ciclo de redirects.
  * Devuelve la URL a la que hay que redirigir, o null si no aplica.
  */
 export function reencaminarRetornoOAuth(url: URL): URL | null {
-  if (url.pathname.startsWith('/auth/callback')) return null;
+  if (url.pathname !== '/') return null;
   const params = url.searchParams;
   if (!params.has('code') && !params.has('error')) return null;
 
@@ -36,4 +43,9 @@ export function reencaminarRetornoOAuth(url: URL): URL | null {
     if (valor !== null) destino.searchParams.set(clave, valor);
   }
   return destino;
+}
+
+/** Cookie donde Supabase guarda el code_verifier de PKCE (p. ej. `sb-<ref>-auth-token-code-verifier`). */
+export function esCookieCodeVerifier(nombre: string): boolean {
+  return nombre.startsWith('sb-') && nombre.endsWith('-code-verifier');
 }

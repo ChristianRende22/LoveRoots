@@ -34,6 +34,11 @@ describe('actualizarSesion', () => {
     expect(res.headers.get('location')).toBe(`${base}/auth/callback?error=access_denied`);
   });
 
+  it('no reencamina /login?error=... (eso armaba un bucle infinito de redirects)', async () => {
+    const res = await actualizarSesion(new NextRequest(`${base}/login?error=google`));
+    expect(res.headers.get('location')).toBeNull();
+  });
+
   it('deja pasar /auth/callback sin sesión', async () => {
     const res = await actualizarSesion(new NextRequest(`${base}/auth/callback?code=abc`));
     expect(res.headers.get('location')).toBeNull();
