@@ -1,8 +1,9 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import { env } from '@/shared/config/env';
 import { crearClienteNavegador } from '@/shared/lib/supabase/client';
+import { mensajeErrorLogin, urlCallback } from '@/shared/lib/supabase/oauth';
 import { Alerta } from '@/shared/ui/alerta';
 import { Boton } from '@/shared/ui/boton';
 
@@ -10,6 +11,9 @@ import { Boton } from '@/shared/ui/boton';
 export function BotonGoogle() {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Si el callback falló, regresa a /login?error=... y aquí se lo decimos a la persona.
+  const errorRetorno = mensajeErrorLogin(useSearchParams().get('error'));
+  const mensaje = error ?? errorRetorno;
 
   async function iniciar() {
     setCargando(true);
@@ -17,7 +21,9 @@ export function BotonGoogle() {
     const { error } = await crearClienteNavegador().auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${env.NEXT_PUBLIC_SITE_URL}/auth/callback`,
+        // El origen real de la página: funciona igual en producción, previews y localhost
+        // sin depender de NEXT_PUBLIC_SITE_URL (que se congela en el build).
+        redirectTo: urlCallback(window.location.origin),
         // Siempre muestra el selector de cuenta: evita entrar con la cuenta equivocada del celular.
         queryParams: { prompt: 'select_account' },
       },
@@ -34,7 +40,7 @@ export function BotonGoogle() {
       <Boton anchoCompleto onClick={iniciar} disabled={cargando} aria-busy={cargando}>
         {cargando ? 'Abriendo Google…' : 'Continuar con Google'}
       </Boton>
-      {error && <Alerta tono="error">{error}</Alerta>}
+      {mensaje && <Alerta tono="error">{mensaje}</Alerta>}
     </div>
   );
 }
