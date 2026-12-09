@@ -4,6 +4,12 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
+-- El seed local trae sus propios eventos, dueños, participantes y evaluaciones, y estos tests
+-- cuentan filas. Se parte de cero; todo se deshace con el rollback del final.
+delete from public.eventos;
+delete from public.administradores;
+delete from auth.users;
+
 select plan(29);
 
 -- ---------- Datos de prueba (como superusuario) ----------
