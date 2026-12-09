@@ -6,9 +6,9 @@ set search_path = public, extensions;
 
 -- El seed local trae sus propios eventos, dueños, participantes y evaluaciones, y estos tests
 -- cuentan filas. Se parte de cero; todo se deshace con el rollback del final.
-delete from public.eventos;
-delete from public.administradores;
-delete from auth.users;
+delete from public.eventos where true;
+delete from public.administradores where true;
+delete from auth.users where true;
 
 select plan(29);
 
@@ -168,7 +168,7 @@ select throws_ok(
        where carnet = '20230418' $$,
   'P0001', 'GRUPO_BLOQUEADO_POR_ENVIOS', 'no se cambia de grupo a quien ya tiene envíos (RF-22)');
 
-delete from public.eventos;
+delete from public.eventos where true;
 select is((select count(*)::int from public.eventos), 1, 'un admin que no es dueño no puede eliminar eventos');
 
 -- ---------- Sin login ----------

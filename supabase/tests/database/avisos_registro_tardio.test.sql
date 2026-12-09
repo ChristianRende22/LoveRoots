@@ -7,9 +7,9 @@ set search_path = public, extensions;
 select plan(16);
 
 -- Parte de cero (el seed local trae sus propios datos). Todo se deshace al final.
-delete from public.eventos;
-delete from public.administradores;
-delete from auth.users;
+delete from public.eventos where true;
+delete from public.administradores where true;
+delete from auth.users where true;
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-000000000001', 'ana@test.com'),

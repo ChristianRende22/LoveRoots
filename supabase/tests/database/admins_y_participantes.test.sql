@@ -5,9 +5,9 @@ set search_path = public, extensions;
 
 -- El seed local trae sus propios eventos, dueños, participantes y evaluaciones, y estos tests
 -- cuentan filas. Se parte de cero; todo se deshace con el rollback del final.
-delete from public.eventos;
-delete from public.administradores;
-delete from auth.users;
+delete from public.eventos where true;
+delete from public.administradores where true;
+delete from auth.users where true;
 
 select plan(21);
 

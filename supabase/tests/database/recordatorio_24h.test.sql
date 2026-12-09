@@ -7,8 +7,8 @@ set search_path = public, extensions;
 select plan(15);
 
 -- Parte de cero (el seed local trae eventos que caerían en la ventana). Todo se deshace al final.
-delete from public.eventos;
-delete from public.administradores;
+delete from public.eventos where true;
+delete from public.administradores where true;
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'admin@test.com'),
