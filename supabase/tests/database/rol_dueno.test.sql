@@ -6,7 +6,7 @@ set search_path = public, extensions;
 select plan(10);
 
 -- Parte de una tabla vacía (el seed local trae sus propios dueños). Todo se deshace al final.
-delete from public.administradores;
+delete from public.administradores where true;
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000d0', 'duena@test.com'),
