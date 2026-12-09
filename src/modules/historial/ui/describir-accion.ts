@@ -35,6 +35,10 @@ export function describirAccion(accion: string, detalle: Record<string, unknown>
       return `Envió el aviso de apertura (${t('enviados')} enviados, ${t('fallidos')} fallidos)`;
     case 'correo.recordatorio':
       return `Recordó a pendientes (${t('enviados')} enviados, ${t('fallidos')} fallidos)`;
+    case 'correo.recordatorio_24h':
+      return `Recordatorio automático antes del cierre (${t('enviados')} enviados, ${t('fallidos')} fallidos)`;
+    case 'correo.registro_tardio':
+      return `Aviso automático de compañeros nuevos en el grupo (${t('enviados')} enviados, ${t('fallidos')} fallidos)`;
     case 'exportar.csv':
       return t('tipo') === 'detalle'
         ? 'Exportó el CSV de detalle de evaluaciones'

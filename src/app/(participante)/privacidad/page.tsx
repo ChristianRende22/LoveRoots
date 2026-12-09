@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { env } from '@/shared/config/env';
 import { Boton } from '@/shared/ui/boton';
 import { Casilla } from '@/shared/ui/casilla';
 import { Tarjeta } from '@/shared/ui/tarjeta';
 import { aceptarAviso } from './acciones';
+import { TarjetaContacto } from './tarjeta-contacto';
 
 export const metadata: Metadata = { title: 'Aviso de privacidad' };
 
@@ -31,6 +33,7 @@ export default function PaginaPrivacidad() {
           para seguimiento y transparencia.
         </p>
       </Tarjeta>
+      <TarjetaContacto correo={env.NEXT_PUBLIC_CORREO_CONTACTO} />
       <form action={aceptarAviso} className="flex flex-col gap-4">
         <Casilla name="acepto" value="si" required>
           He leído el aviso de privacidad y entiendo que los administradores ven quién escribió cada

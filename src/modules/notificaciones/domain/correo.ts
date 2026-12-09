@@ -27,3 +27,32 @@ export interface Destinatario {
 export interface DestinatariosRepository {
   listar(eventoId: string, soloPendientes: boolean): Promise<Destinatario[]>;
 }
+
+/** Quien recibe el aviso de registro tardío: además de lo que le falta, cuántos llegaron. */
+export interface DestinatarioNuevos extends Destinatario {
+  /** Compañeros que se registraron en su grupo desde que completó. */
+  nuevos: number;
+}
+
+/** Un aviso ya agrupado: UNA persona, de UN evento, con el total de recién llegados. */
+export interface AvisoRegistroTardio {
+  eventoId: string;
+  destinatario: DestinatarioNuevos;
+}
+
+/**
+ * Cola de avisos por registro tardío (NUEVO-07, momento 2). `reclamar` la vacía y devuelve un
+ * aviso por persona, ya agrupado: nadie recibe un correo por cada compañero que llega.
+ */
+export interface AvisosRegistroTardioRepository {
+  reclamar(): Promise<AvisoRegistroTardio[]>;
+}
+
+/**
+ * Eventos a los que hay que recordar que el cierre está cerca (NUEVO-07, momento 3).
+ * `reclamar` los devuelve Y los marca como avisados en un solo paso: si el cron se ejecuta dos
+ * veces a la vez, cada evento sale una sola vez y nadie recibe el correo duplicado.
+ */
+export interface EventosPorCerrarRepository {
+  reclamar(): Promise<string[]>;
+}

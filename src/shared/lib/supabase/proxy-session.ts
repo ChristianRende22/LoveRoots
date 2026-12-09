@@ -3,8 +3,11 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { env } from '@/shared/config/env';
 import { reencaminarRetornoOAuth } from './oauth';
 
-/** Rutas que se ven sin sesión. Todo lo demás exige login (RF-02: atrás no muestra nada sin sesión). */
-const RUTAS_PUBLICAS = ['/login', '/auth/callback'];
+/**
+ * Rutas que se ven sin sesión. Todo lo demás exige login (RF-02: atrás no muestra nada sin sesión).
+ * /api/cron/ lo llama Vercel sin cookies; esas rutas se protegen solas con CRON_SECRET.
+ */
+const RUTAS_PUBLICAS = ['/login', '/auth/callback', '/api/cron/'];
 
 /**
  * Refresca la sesión de Supabase en cada request y manda al login a quien no tiene sesión.

@@ -18,6 +18,11 @@ export interface ResumenEnvio {
   fallidos: number;
 }
 
+/** Lo que otros casos de uso necesitan de un aviso: ejecutarlo para un evento. */
+export interface AvisoPorEvento {
+  ejecutar(eventoId: string): Promise<Result<ResumenEnvio, ErrorAviso>>;
+}
+
 /** Configuración que no sale de la base: la URL pública y cómo se formatea la fecha. */
 export interface ConfigAvisos {
   urlApp: string;
@@ -88,5 +93,15 @@ export class NotificarAperturaEvaluacion extends EnviarAvisos {
 export class RecordarPendientes extends EnviarAvisos {
   protected readonly soloPendientes = true;
   protected readonly accion = 'correo.recordatorio';
+  protected armar = correoRecordatorio;
+}
+
+/**
+ * NUEVO-07, momento 3: recordatorio automático antes del cierre. Mismo envío que el botón
+ * manual (solo a quien le falta algo); cambia la acción del historial para distinguirlo.
+ */
+export class RecordarCierre24h extends EnviarAvisos {
+  protected readonly soloPendientes = true;
+  protected readonly accion = 'correo.recordatorio_24h';
   protected armar = correoRecordatorio;
 }
