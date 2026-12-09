@@ -1,4 +1,4 @@
-import type { Correo, Destinatario } from './correo';
+import type { Correo, Destinatario, DestinatarioNuevos } from './correo';
 
 /** Datos del evento que necesitan las plantillas (no la entidad completa: Interface Segregation). */
 export interface DatosAviso {
@@ -79,6 +79,33 @@ export function correoRecordatorio(d: Destinatario, datos: DatosAviso): Correo {
 <p>La evaluación cierra el <strong>${escaparHtml(datos.fechaLimite)}</strong>.</p>`,
       datos.urlApp,
       'Terminar mis evaluaciones',
+    ),
+  };
+}
+
+/** Aviso 2 de NUEVO-07: llegaron compañeros nuevos a tu grupo y vuelves a tener evaluaciones pendientes. */
+export function correoNuevosCompaneros(d: DestinatarioNuevos, datos: DatosAviso): Correo {
+  const nombre = primerNombre(d.nombre);
+  const uno = d.nuevos === 1;
+  const llegada = uno
+    ? 'Se registró 1 compañero nuevo'
+    : `Se registraron ${d.nuevos} compañeros nuevos`;
+  const faltan = d.pendientes === 1 ? '1 evaluación' : `${d.pendientes} evaluaciones`;
+  return {
+    para: d.correo,
+    asunto: `${uno ? 'Llegó un compañero nuevo' : 'Llegaron compañeros nuevos'} a tu grupo: ${datos.nombreEvento}`,
+    texto: [
+      `Hola ${nombre},`,
+      `${llegada} en tu grupo de "${datos.nombreEvento}", así que ahora te ${d.pendientes === 1 ? 'falta' : 'faltan'} ${faltan}.`,
+      `Tienes hasta el ${datos.fechaLimite}.`,
+      `Entra aquí: ${datos.urlApp}`,
+    ].join('\n\n'),
+    html: envolver(
+      `<p>Hola ${escaparHtml(nombre)},</p>
+<p>${llegada} en tu grupo de <strong>${escaparHtml(datos.nombreEvento)}</strong>, así que ahora te ${d.pendientes === 1 ? 'falta' : 'faltan'} <strong>${faltan}</strong>.</p>
+<p>Tienes hasta el <strong>${escaparHtml(datos.fechaLimite)}</strong>.</p>`,
+      datos.urlApp,
+      'Evaluar a mis compañeros',
     ),
   };
 }

@@ -197,6 +197,16 @@ export interface Database {
         Returns: { nombre: string; correo: string; pendientes: number }[];
       };
       reclamar_eventos_por_cerrar: { Args: Record<string, never>; Returns: string[] };
+      reclamar_avisos_registro_tardio: {
+        Args: Record<string, never>;
+        Returns: {
+          evento_id: string;
+          nombre: string;
+          correo: string;
+          nuevos: number;
+          pendientes: number;
+        }[];
+      };
       es_admin: { Args: Record<string, never>; Returns: boolean };
       es_dueno: { Args: Record<string, never>; Returns: boolean };
     };

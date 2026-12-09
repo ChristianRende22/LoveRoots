@@ -17,6 +17,7 @@ export type AccionHistorial =
   | 'correo.apertura'
   | 'correo.recordatorio'
   | 'correo.recordatorio_24h'
+  | 'correo.registro_tardio'
   | 'participantes.importar'
   | 'participante.editar'
   | 'participante.cambiar_grupo'

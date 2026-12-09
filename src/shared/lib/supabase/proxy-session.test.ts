@@ -56,7 +56,7 @@ describe('actualizarSesion', () => {
   });
 
   it('deja pasar /api/cron/ sin sesión: Vercel lo llama sin cookies y la ruta se protege sola', async () => {
-    const res = await actualizarSesion(new NextRequest(`${base}/api/cron/recordatorio-24h`));
+    const res = await actualizarSesion(new NextRequest(`${base}/api/cron/avisos`));
     expect(res.headers.get('location')).toBeNull();
   });
 });

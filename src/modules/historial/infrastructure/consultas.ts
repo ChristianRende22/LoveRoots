@@ -10,6 +10,9 @@ export interface EntradaVisible {
   fecha: Date;
 }
 
+/** Acciones que hace el cron con la secret key: no hay una persona detrás (actor vacío). */
+const ACCIONES_DEL_SISTEMA = new Set(['correo.recordatorio_24h', 'correo.registro_tardio']);
+
 /**
  * CQRS ligero: lectura directa para pantallas, sin pasar por el Repository (que solo escribe).
  * RLS (historial_select) ya filtra: un admin no ve el historial de eventos en los que participó.
@@ -32,7 +35,7 @@ export async function listarHistorial(
     id: f.id,
     accion: f.accion,
     // Sin actor = lo hizo el sistema (el cron usa la secret key, no hay sesión de persona).
-    actor: f.actor_correo ?? (f.accion === 'correo.recordatorio_24h' ? 'Sistema' : 'Desconocido'),
+    actor: f.actor_correo ?? (ACCIONES_DEL_SISTEMA.has(f.accion) ? 'Sistema' : 'Desconocido'),
     eventoId: f.evento_id,
     detalle:
       typeof f.detalle === 'object' && f.detalle && !Array.isArray(f.detalle) ? f.detalle : {},

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { correoApertura, correoRecordatorio, escaparHtml } from './plantillas';
+import {
+  correoApertura,
+  correoNuevosCompaneros,
+  correoRecordatorio,
+  escaparHtml,
+} from './plantillas';
 
 const datos = {
   nombreEvento: 'Enero 2027',
@@ -36,5 +41,31 @@ describe('plantillas de correo', () => {
       'Te falta 1 evaluación: Enero 2027',
     );
     expect(correoRecordatorio(ana, datos).asunto).toBe('Te faltan 3 evaluaciones: Enero 2027');
+  });
+
+  it('nuevos compañeros: singular y plural, qué le falta y enlace', () => {
+    const uno = correoNuevosCompaneros({ ...ana, nuevos: 1, pendientes: 1 }, datos);
+    expect(uno.asunto).toBe('Llegó un compañero nuevo a tu grupo: Enero 2027');
+    expect(uno.texto).toContain('Se registró 1 compañero nuevo');
+    expect(uno.texto).toContain('te falta 1 evaluación');
+
+    const varios = correoNuevosCompaneros({ ...ana, nuevos: 3, pendientes: 3 }, datos);
+    expect(varios.asunto).toBe('Llegaron compañeros nuevos a tu grupo: Enero 2027');
+    expect(varios.texto).toContain('Se registraron 3 compañeros nuevos');
+    expect(varios.texto).toContain('te faltan 3 evaluaciones');
+    expect(varios.texto).toContain('10 de enero');
+    expect(varios.html).toContain('href="https://app.test"');
+  });
+
+  it('nuevos compañeros: escapa el nombre del evento', () => {
+    const c = correoNuevosCompaneros(
+      { ...ana, nuevos: 1, pendientes: 1 },
+      {
+        ...datos,
+        nombreEvento: '<script>',
+      },
+    );
+    expect(c.html).not.toContain('<script>');
+    expect(c.html).toContain('&lt;script&gt;');
   });
 });
