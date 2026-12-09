@@ -27,3 +27,12 @@ export interface Destinatario {
 export interface DestinatariosRepository {
   listar(eventoId: string, soloPendientes: boolean): Promise<Destinatario[]>;
 }
+
+/**
+ * Eventos a los que hay que recordar que el cierre está cerca (NUEVO-07, momento 3).
+ * `reclamar` los devuelve Y los marca como avisados en un solo paso: si el cron se ejecuta dos
+ * veces a la vez, cada evento sale una sola vez y nadie recibe el correo duplicado.
+ */
+export interface EventosPorCerrarRepository {
+  reclamar(): Promise<string[]>;
+}

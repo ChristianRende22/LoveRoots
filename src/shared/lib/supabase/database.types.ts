@@ -35,6 +35,7 @@ export interface Database {
           fase: FaseEvento;
           fecha_limite: string | null;
           fecha_limite_pdf: string | null;
+          recordatorio_24h_enviado_en: string | null;
           creado_por: string | null;
           creado_en: string;
         };
@@ -190,6 +191,12 @@ export interface Database {
         Args: { p_evento: string; p_solo_pendientes: boolean };
         Returns: { nombre: string; correo: string; pendientes: number }[];
       };
+      // Solo con la secret key (cron): sin sesión de admin. Ver migración 20261210000000.
+      destinatarios_de_evento: {
+        Args: { p_evento: string; p_solo_pendientes: boolean };
+        Returns: { nombre: string; correo: string; pendientes: number }[];
+      };
+      reclamar_eventos_por_cerrar: { Args: Record<string, never>; Returns: string[] };
       es_admin: { Args: Record<string, never>; Returns: boolean };
       es_dueno: { Args: Record<string, never>; Returns: boolean };
     };

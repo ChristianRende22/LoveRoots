@@ -31,7 +31,8 @@ export async function listarHistorial(
   return data.map((f) => ({
     id: f.id,
     accion: f.accion,
-    actor: f.actor_correo ?? 'Desconocido',
+    // Sin actor = lo hizo el sistema (el cron usa la secret key, no hay sesión de persona).
+    actor: f.actor_correo ?? (f.accion === 'correo.recordatorio_24h' ? 'Sistema' : 'Desconocido'),
     eventoId: f.evento_id,
     detalle:
       typeof f.detalle === 'object' && f.detalle && !Array.isArray(f.detalle) ? f.detalle : {},

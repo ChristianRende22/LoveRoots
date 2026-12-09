@@ -16,6 +16,7 @@ export type AccionHistorial =
   | 'admin.quitar_dueno'
   | 'correo.apertura'
   | 'correo.recordatorio'
+  | 'correo.recordatorio_24h'
   | 'participantes.importar'
   | 'participante.editar'
   | 'participante.cambiar_grupo'
