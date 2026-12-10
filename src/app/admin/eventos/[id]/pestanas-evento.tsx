@@ -23,6 +23,11 @@ export function PestanasEvento({ eventoId }: { eventoId: string }) {
       activa: ruta.startsWith(`${base}/configuracion`),
     },
     {
+      href: `${base}/entregas`,
+      texto: 'Entregas',
+      activa: ruta.startsWith(`${base}/entregas`),
+    },
+    {
       href: `${base}/completitud`,
       texto: 'Completitud',
       activa: ruta.startsWith(`${base}/completitud`),

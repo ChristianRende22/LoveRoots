@@ -14,6 +14,8 @@ export interface MiInscripcion {
   eventoNombre: string;
   fase: NombreFase;
   fechaLimite: Date | null;
+  /** NUEVO-09: fecha límite de entrega del PDF del grupo (null = el evento no la pide). */
+  fechaLimitePdf: Date | null;
   grupo: number;
   avisoAceptado: boolean;
 }
@@ -23,7 +25,12 @@ interface FilaInscripcion {
   evento_id: string;
   aviso_aceptado_en: string | null;
   grupos: { numero: number } | null;
-  eventos: { nombre: string; fase: string; fecha_limite: string | null } | null;
+  eventos: {
+    nombre: string;
+    fase: string;
+    fecha_limite: string | null;
+    fecha_limite_pdf: string | null;
+  } | null;
 }
 
 /** Inscripción vigente del usuario: la del evento no cerrado más reciente. */
@@ -36,7 +43,7 @@ export async function obtenerMiInscripcion(
     // `grupos!participantes_grupo_id_evento_id_fkey`: hay dos FKs entre participantes y grupos
     // (el grupo del participante y grupos.lider_id), así que PostgREST necesita saber cuál usar.
     .select(
-      'id, evento_id, aviso_aceptado_en, grupos!participantes_grupo_id_evento_id_fkey(numero), eventos(nombre, fase, fecha_limite)',
+      'id, evento_id, aviso_aceptado_en, grupos!participantes_grupo_id_evento_id_fkey(numero), eventos(nombre, fase, fecha_limite, fecha_limite_pdf)',
     )
     .eq('user_id', userId)
     .order('creado_en', { ascending: false })
@@ -52,6 +59,9 @@ export async function obtenerMiInscripcion(
     eventoNombre: vigente.eventos.nombre,
     fase: vigente.eventos.fase,
     fechaLimite: vigente.eventos.fecha_limite ? new Date(vigente.eventos.fecha_limite) : null,
+    fechaLimitePdf: vigente.eventos.fecha_limite_pdf
+      ? new Date(vigente.eventos.fecha_limite_pdf)
+      : null,
     grupo: vigente.grupos.numero,
     avisoAceptado: vigente.aviso_aceptado_en !== null,
   };

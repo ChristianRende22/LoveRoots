@@ -33,6 +33,11 @@ async function Participantes({ params }: Props) {
   const lista = await gestion.listar(id);
   // RF-22: misma regla que el importador, para ver también los grupos raros ya guardados.
   const gruposRaros = gruposDeTamanoRaro(lista.map((p) => p.grupo));
+  // NUEVO-09: grupos donde nadie es líder (nadie puede subir el PDF).
+  const gruposConLider = new Set(lista.filter((p) => p.esLider).map((p) => p.grupo));
+  const gruposSinLider = [...new Set(lista.map((p) => p.grupo))]
+    .filter((g) => !gruposConLider.has(g))
+    .sort((a, b) => a - b);
 
   return (
     <Tarjeta className="flex flex-col gap-4">
@@ -53,6 +58,12 @@ async function Participantes({ params }: Props) {
           la mayoría tiene {a.tamanoTipico}. Revisa si es correcto.
         </Alerta>
       ))}
+      {gruposSinLider.length > 0 && evento.fechaLimitePdf && (
+        <Alerta tono="aviso" titulo={`${gruposSinLider.length} sin líder`}>
+          Sin líder nadie puede subir el PDF: {gruposSinLider.map((g) => `Grupo ${g}`).join(', ')}.
+          Cada grupo puede elegirlo desde su inicio, o márcalo tú con “Marcar como líder”.
+        </Alerta>
+      )}
       {lista.length === 0 ? (
         <p className="text-ink-muted">
           Aún no hay participantes. Importa el Excel o CSV con carnet, nombre y grupo.

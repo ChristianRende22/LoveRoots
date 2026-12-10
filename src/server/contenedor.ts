@@ -8,6 +8,13 @@ import {
   QuitarAdministrador,
 } from '@/modules/administradores/application/gestionar-administradores';
 import { SupabaseAdministradorRepository } from '@/modules/administradores/infrastructure/supabase-administrador-repository';
+import {
+  CederLiderazgo,
+  ConfirmarSubida,
+  PrepararSubida,
+  ReclamarLiderazgo,
+} from '@/modules/entregas/application/gestionar-entrega';
+import { SupabaseEntregaRepository } from '@/modules/entregas/infrastructure/supabase-entrega-repository';
 import { EnviarEvaluacion } from '@/modules/evaluaciones/application/enviar-evaluacion';
 import { SupabaseEvaluacionRepository } from '@/modules/evaluaciones/infrastructure/supabase-evaluacion-repository';
 import { CrearEvento } from '@/modules/eventos/application/crear-evento';
@@ -54,6 +61,7 @@ export const obtenerContenedor = cache(async () => {
   const admins = new SupabaseAdministradorRepository(db);
   const gestion = new SupabaseGestionParticipantes(db);
   const destinatarios = new SupabaseDestinatariosRepository(db);
+  const entregas = new SupabaseEntregaRepository(db);
   // El enviador se crea solo cuando hace falta (no abrir conexión SMTP en cada request).
   const avisos = { urlApp: env.NEXT_PUBLIC_SITE_URL, formatearFecha: formatearFechaLimite };
 
@@ -67,7 +75,7 @@ export const obtenerContenedor = cache(async () => {
     crearEvento: new CrearEvento(eventos, historial),
     enviarEvaluacion: new EnviarEvaluacion(new SupabaseEvaluacionRepository(db)),
     editarEvento: new EditarEvento(eventos, historial),
-    eliminarEvento: new EliminarEvento(eventos, historial),
+    eliminarEvento: new EliminarEvento(eventos, historial, entregas),
     cambiarFaseEvento: new CambiarFaseEvento(eventos, historial),
     agregarAdministrador: new AgregarAdministrador(admins, historial),
     quitarAdministrador: new QuitarAdministrador(admins, historial),
@@ -75,6 +83,11 @@ export const obtenerContenedor = cache(async () => {
     guardarParticipante: new GuardarParticipante(eventos, gestion, historial),
     eliminarParticipante: new EliminarParticipante(gestion, historial),
     asignarLider: new AsignarLider(gestion, historial),
+    entregas,
+    reclamarLiderazgo: new ReclamarLiderazgo(entregas),
+    cederLiderazgo: new CederLiderazgo(entregas),
+    prepararSubida: new PrepararSubida(eventos, entregas),
+    confirmarSubida: new ConfirmarSubida(entregas),
     notificarApertura: () =>
       new NotificarAperturaEvaluacion(
         eventos,

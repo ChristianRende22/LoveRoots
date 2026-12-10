@@ -7,6 +7,7 @@ import {
   listarCompaneros,
   obtenerMiInscripcion,
 } from '@/modules/participantes/infrastructure/consultas';
+import { pideEntrega } from '@/modules/entregas/domain/entrega';
 import { obtenerContenedor } from '@/server/contenedor';
 import { requerirSesion } from '@/server/guardias';
 import { aceptaEvaluaciones, cierraPronto } from '@/modules/eventos/domain/evento';
@@ -15,6 +16,7 @@ import { Alerta } from '@/shared/ui/alerta';
 import { EstadoVacio } from '@/shared/ui/estado-vacio';
 import { InsigniaFase } from '@/shared/ui/insignia-fase';
 import { Tarjeta } from '@/shared/ui/tarjeta';
+import { TarjetaEntrega } from '../entrega/tarjeta-entrega';
 
 export const metadata: Metadata = { title: 'Inicio' };
 
@@ -64,6 +66,9 @@ async function Contenido() {
           titulo="La evaluación aún no abre"
           texto="Te avisaremos por correo cuando puedas evaluar. Revisa también tu carpeta de spam."
         />
+        {pideEntrega({ fase: inscripcion.fase, fechaLimitePdf: inscripcion.fechaLimitePdf }) && (
+          <TarjetaEntrega inscripcion={inscripcion} ahora={ahora} />
+        )}
         <ListaGrupo eventoId={inscripcion.eventoId} grupo={inscripcion.grupo} />
       </>
     );

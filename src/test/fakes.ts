@@ -2,6 +2,8 @@
  * Implementaciones en memoria de los repositorios (test doubles tipo "Fake").
  * Existen gracias al patrón Repository: los casos de uso no saben si hablan con Supabase o con esto.
  */
+import type { ErrorEntrega, MiembroEquipo } from '@/modules/entregas/domain/entrega';
+import type { EntregaRepository } from '@/modules/entregas/domain/entrega-repository';
 import type { Evento } from '@/modules/eventos/domain/evento';
 import type { DatosEvento } from '@/modules/eventos/domain/datos-evento';
 import type { EventoRepository } from '@/modules/eventos/domain/evento-repository';
@@ -200,5 +202,50 @@ export class GestionParticipantesEnMemoria implements GestionParticipantesReposi
   async asignarLider(id: string) {
     const grupo = this.lista.find((p) => p.id === id)?.grupo;
     this.lista = this.lista.map((p) => (p.grupo === grupo ? { ...p, esLider: p.id === id } : p));
+  }
+}
+
+/** Entregas en memoria (NUEVO-09): bucket y base simulados con un Map. */
+export class EntregaRepositoryEnMemoria implements EntregaRepository {
+  equipoDePrueba: MiembroEquipo[] = [];
+  archivos = new Map<string, Uint8Array>();
+  borrados: string[] = [];
+  vigente: string | null = null;
+  errorAlRegistrar: ErrorEntrega | null = null;
+  errorAlReclamar: ErrorEntrega | null = null;
+
+  async equipo() {
+    return this.equipoDePrueba;
+  }
+  async versiones() {
+    return [];
+  }
+  async listarAdmin() {
+    return [];
+  }
+  async reclamarLiderazgo(): Promise<Result<void, ErrorEntrega>> {
+    return this.errorAlReclamar ? err(this.errorAlReclamar) : ok(undefined);
+  }
+  async cederLiderazgo(): Promise<Result<void, ErrorEntrega>> {
+    return ok(undefined);
+  }
+  async crearPermisoSubida(): Promise<Result<{ token: string }, ErrorEntrega>> {
+    return ok({ token: 'token-de-prueba' });
+  }
+  async leerArchivo(ruta: string) {
+    return this.archivos.get(ruta) ?? null;
+  }
+  async registrar(_eventoId: string, ruta: string): Promise<Result<string | null, ErrorEntrega>> {
+    if (this.errorAlRegistrar) return err(this.errorAlRegistrar);
+    const anterior = this.vigente;
+    this.vigente = ruta;
+    return ok(anterior);
+  }
+  async borrarArchivo(ruta: string) {
+    this.borrados.push(ruta);
+    this.archivos.delete(ruta);
+  }
+  async urlDescarga() {
+    return null;
   }
 }

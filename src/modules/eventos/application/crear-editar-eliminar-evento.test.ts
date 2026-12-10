@@ -128,6 +128,24 @@ describe('EliminarEvento', () => {
     });
   });
 
+  it('borra los archivos del bucket antes que el evento (NUEVO-09)', async () => {
+    const orden: string[] = [];
+    const eventos = new EventoRepositoryEnMemoria([eventoDePrueba({ nombre: 'Enero 2027' })]);
+    const eliminar = eventos.eliminar.bind(eventos);
+    eventos.eliminar = async (id) => {
+      orden.push('evento');
+      await eliminar(id);
+    };
+    const archivos = {
+      borrarArchivosDelEvento: async () => {
+        orden.push('archivos');
+      },
+    };
+    const caso = new EliminarEvento(eventos, new HistorialEnMemoria(), archivos);
+    await caso.ejecutar('e1', 'Enero 2027');
+    expect(orden).toEqual(['archivos', 'evento']);
+  });
+
   it('no borra si la confirmación no coincide (mayúsculas incluidas)', async () => {
     const { caso, eventos, historial } = armar();
     expect(await caso.ejecutar('e1', 'enero 2027')).toEqual({

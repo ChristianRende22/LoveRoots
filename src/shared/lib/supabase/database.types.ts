@@ -115,6 +115,22 @@ export interface Database {
         Update: never; // inmutables (RF-13)
         Relationships: [];
       };
+      entregas_grupo: {
+        Row: {
+          id: string;
+          evento_id: string;
+          grupo_id: string;
+          subido_por: string | null;
+          storage_path: string | null;
+          nombre_original: string;
+          tamano_bytes: number;
+          vigente: boolean;
+          creado_en: string;
+        };
+        Insert: never; // solo por la RPC registrar_entrega
+        Update: never;
+        Relationships: [];
+      };
       historial_acciones: {
         Row: {
           id: number;
@@ -206,6 +222,47 @@ export interface Database {
           correo: string;
           nuevos: number;
           pendientes: number;
+        }[];
+      };
+      // NUEVO-09: líder elegido por el grupo y entrega del PDF. Ver migraciones 20261213 y 20261214.
+      reclamar_liderazgo: { Args: { p_evento: string }; Returns: undefined };
+      ceder_liderazgo: { Args: { p_evento: string; p_nuevo: string }; Returns: undefined };
+      registrar_entrega: {
+        Args: { p_evento: string; p_ruta: string; p_nombre_original: string };
+        Returns: string | null;
+      };
+      mi_equipo_entrega: {
+        Args: { p_evento: string };
+        Returns: {
+          participante_id: string;
+          grupo_id: string;
+          nombre: string;
+          soy_yo: boolean;
+          es_lider: boolean;
+          vinculado: boolean;
+        }[];
+      };
+      mis_entregas: {
+        Args: { p_evento: string };
+        Returns: {
+          id: string;
+          nombre_original: string;
+          tamano_bytes: number;
+          vigente: boolean;
+          creado_en: string;
+          subido_por_nombre: string | null;
+        }[];
+      };
+      listar_entregas_admin: {
+        Args: { p_evento: string };
+        Returns: {
+          grupo: number;
+          lider_nombre: string | null;
+          entrega_id: string | null;
+          nombre_original: string | null;
+          tamano_bytes: number | null;
+          subido_por_nombre: string | null;
+          subido_en: string | null;
         }[];
       };
       es_admin: { Args: Record<string, never>; Returns: boolean };
