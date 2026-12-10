@@ -10,6 +10,8 @@ export interface Evento {
   readonly fechaLimite: Date | null;
   /** Fecha límite de entrega del PDF del grupo (NUEVO-09). Opcional. */
   readonly fechaLimitePdf: Date | null;
+  /** Cuándo pasó a Cerrado (null si no está cerrado). La llena la base al cambiar de fase. */
+  readonly cerradoEn: Date | null;
 }
 
 /** Lo mínimo para preguntar por fechas y fase (así el inicio del participante no necesita el Evento completo). */
@@ -36,4 +38,18 @@ export function aceptaVinculacion(evento: Evento): boolean {
 export function cierraPronto(evento: PlazoEvento, ahora: Date): boolean {
   if (!aceptaEvaluaciones(evento, ahora) || evento.fechaLimite === null) return false;
   return evento.fechaLimite.getTime() - ahora.getTime() <= VEINTICUATRO_HORAS_MS;
+}
+
+/** NUEVO-04: meses que pasan antes de avisar que un evento cerrado ya se puede revisar o borrar. */
+export const MESES_PARA_VENCER = 6;
+
+/**
+ * NUEVO-04: un evento cerrado hace 6 meses o más. Solo avisa; borrar sigue siendo decisión del dueño.
+ * Meses de calendario (no 180 días) y en UTC para no depender de la zona del servidor.
+ */
+export function eventoVencido(evento: Pick<Evento, 'fase' | 'cerradoEn'>, ahora: Date): boolean {
+  if (evento.fase !== 'cerrado' || evento.cerradoEn === null) return false;
+  const vence = new Date(evento.cerradoEn);
+  vence.setUTCMonth(vence.getUTCMonth() + MESES_PARA_VENCER);
+  return ahora.getTime() >= vence.getTime();
 }

@@ -1,5 +1,8 @@
 import { Carnet } from './carnet';
 import type { FilaImportable } from './participante-repository';
+import { gruposDeTamanoRaro, type AdvertenciaGrupo } from './tamano-grupos';
+
+export type { AdvertenciaGrupo };
 
 /** Fila tal cual sale del archivo (CSV o Excel), sin validar. */
 export interface FilaCruda {
@@ -27,12 +30,6 @@ export interface FilaRevisada {
   errores: ErrorFila[];
 }
 
-export interface AdvertenciaGrupo {
-  grupo: number;
-  integrantes: number;
-  tamanoTipico: number;
-}
-
 export interface ResultadoValidacion {
   filas: FilaRevisada[];
   validas: FilaImportable[];
@@ -42,8 +39,6 @@ export interface ResultadoValidacion {
 }
 
 const LARGO_MAXIMO_NOMBRE = 120;
-/** Diferencia con el tamaño típico a partir de la cual un grupo se considera "raro". */
-const TOLERANCIA_TAMANO = 2;
 
 /**
  * Valida la lista de participantes antes de importarla (NUEVO-05).
@@ -99,33 +94,6 @@ export function validarImportacion(filasCrudas: FilaCruda[]): ResultadoValidacio
     filas,
     validas,
     totalConErrores: filas.filter((f) => f.errores.length > 0).length,
-    advertencias: gruposDeTamanoRaro(validas),
+    advertencias: gruposDeTamanoRaro(validas.map((v) => v.grupo)),
   };
-}
-
-function gruposDeTamanoRaro(validas: FilaImportable[]): AdvertenciaGrupo[] {
-  const conteo = new Map<number, number>();
-  for (const fila of validas) conteo.set(fila.grupo, (conteo.get(fila.grupo) ?? 0) + 1);
-  if (conteo.size < 2) return [];
-
-  const tamanoTipico = moda([...conteo.values()]);
-  return [...conteo.entries()]
-    .filter(([, integrantes]) => Math.abs(integrantes - tamanoTipico) >= TOLERANCIA_TAMANO)
-    .map(([grupo, integrantes]) => ({ grupo, integrantes, tamanoTipico }))
-    .sort((a, b) => a.grupo - b.grupo);
-}
-
-/** Valor más frecuente. En empate gana el mayor (los grupos suelen armarse "completos"). */
-function moda(valores: number[]): number {
-  const frecuencia = new Map<number, number>();
-  for (const v of valores) frecuencia.set(v, (frecuencia.get(v) ?? 0) + 1);
-  let mejor = valores[0] ?? 0;
-  let mejorFrecuencia = 0;
-  for (const [valor, veces] of frecuencia) {
-    if (veces > mejorFrecuencia || (veces === mejorFrecuencia && valor > mejor)) {
-      mejor = valor;
-      mejorFrecuencia = veces;
-    }
-  }
-  return mejor;
 }

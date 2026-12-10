@@ -36,6 +36,7 @@ export interface Database {
           fecha_limite: string | null;
           fecha_limite_pdf: string | null;
           recordatorio_24h_enviado_en: string | null;
+          cerrado_en: string | null;
           creado_por: string | null;
           creado_en: string;
         };

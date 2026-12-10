@@ -37,6 +37,7 @@ export function eventoDePrueba(cambios: Partial<Evento> = {}): Evento {
     fase: 'registro',
     fechaLimite: null,
     fechaLimitePdf: null,
+    cerradoEn: null,
     ...cambios,
   };
 }
@@ -55,7 +56,12 @@ export class EventoRepositoryEnMemoria implements EventoRepository {
     return this.eventos.filter((e) => e.fase === 'registro' || e.fase === 'evaluacion');
   }
   async crear(datos: DatosEvento) {
-    const evento: Evento = { id: `e${this.siguienteId++}`, fase: 'borrador', ...datos };
+    const evento: Evento = {
+      id: `e${this.siguienteId++}`,
+      fase: 'borrador',
+      cerradoEn: null,
+      ...datos,
+    };
     this.eventos.push(evento);
     return evento;
   }
