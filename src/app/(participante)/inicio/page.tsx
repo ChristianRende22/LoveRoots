@@ -61,14 +61,14 @@ async function Contenido() {
   if (!fase.permiteEvaluar) {
     return (
       <>
+        {pideEntrega({ fase: inscripcion.fase, fechaLimitePdf: inscripcion.fechaLimitePdf }) && (
+          <TarjetaEntrega inscripcion={inscripcion} ahora={ahora} />
+        )}
         <EstadoVacio
           insignia={<InsigniaFase fase={inscripcion.fase} />}
           titulo="La evaluación aún no abre"
           texto="Te avisaremos por correo cuando puedas evaluar. Revisa también tu carpeta de spam."
         />
-        {pideEntrega({ fase: inscripcion.fase, fechaLimitePdf: inscripcion.fechaLimitePdf }) && (
-          <TarjetaEntrega inscripcion={inscripcion} ahora={ahora} />
-        )}
         <ListaGrupo eventoId={inscripcion.eventoId} grupo={inscripcion.grupo} />
       </>
     );

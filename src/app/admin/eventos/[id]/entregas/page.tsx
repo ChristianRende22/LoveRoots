@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
-import { formatearTamano, nombreArchivoEntrega } from '@/modules/entregas/domain/entrega';
+import {
+  formatearTamano,
+  nombreArchivoEntrega,
+  type VersionAnterior,
+} from '@/modules/entregas/domain/entrega';
 import { obtenerContenedor } from '@/server/contenedor';
 import { formatearFechaLimite } from '@/shared/lib/fechas';
 import { Alerta } from '@/shared/ui/alerta';
@@ -35,7 +39,10 @@ async function Entregas({ params, searchParams }: Props) {
   const { eventos, entregas } = await obtenerContenedor();
   const evento = await eventos.obtener(id);
   if (!evento) notFound();
-  const filas = await entregas.listarAdmin(id);
+  const [filas, anteriores] = await Promise.all([
+    entregas.listarAdmin(id),
+    entregas.anterioresAdmin(id),
+  ]);
 
   const entregados = filas.filter((f) => f.entrega).length;
   const sinLider = filas.filter((f) => !f.liderNombre);
@@ -66,7 +73,8 @@ async function Entregas({ params, searchParams }: Props) {
         <>
           <div className="flex flex-col gap-2">
             <p>
-              <strong>{entregados}</strong> de {filas.length} grupos entregaron
+              <strong>{entregados}</strong> de {filas.length} grupos entregaron (
+              {Math.round((entregados / filas.length) * 100)}%)
             </p>
             <progress
               value={entregados}
@@ -125,10 +133,10 @@ async function Entregas({ params, searchParams }: Props) {
               <tbody>
                 {visibles.map((f) => (
                   <tr key={f.grupo} className="border-outline border-b align-top">
-                    <td className="p-3 font-bold">Grupo {f.grupo}</td>
+                    <td className="p-3 font-bold whitespace-nowrap">Grupo {f.grupo}</td>
                     <td className="p-3">
                       {f.liderNombre ?? (
-                        <span className="bg-error-container rounded-full px-2 py-0.5 text-xs font-bold">
+                        <span className="bg-error-container rounded-full px-2 py-0.5 text-xs font-bold whitespace-nowrap">
                           Sin líder
                         </span>
                       )}
@@ -136,7 +144,7 @@ async function Entregas({ params, searchParams }: Props) {
                     <td className="p-3">
                       <span
                         className={cn(
-                          'rounded-full px-3 py-1 text-xs font-bold',
+                          'rounded-full px-3 py-1 text-xs font-bold whitespace-nowrap',
                           f.entrega ? 'bg-success-container' : 'bg-warning-container',
                         )}
                       >
@@ -151,6 +159,7 @@ async function Entregas({ params, searchParams }: Props) {
                           <span className="text-ink-muted">
                             {formatearFechaLimite(f.entrega.subidoEn)}
                           </span>
+                          <Historial versiones={anteriores.filter((v) => v.grupo === f.grupo)} />
                         </>
                       ) : (
                         '—'
@@ -184,5 +193,26 @@ async function Entregas({ params, searchParams }: Props) {
         </>
       )}
     </Tarjeta>
+  );
+}
+
+/** NUEVO-09: quién subió cada versión reemplazada y cuándo. Esos archivos ya no se descargan. */
+function Historial({ versiones }: { versiones: VersionAnterior[] }) {
+  if (versiones.length === 0) return null;
+  return (
+    <details>
+      <summary className="min-h-11 cursor-pointer py-2 font-bold">
+        Historial ({versiones.length})
+      </summary>
+      <ul className="text-ink-muted flex flex-col gap-2">
+        {versiones.map((v) => (
+          <li key={v.id}>
+            {v.nombreOriginal}
+            <br />
+            {v.subidoPor ?? '—'}, {formatearFechaLimite(v.subidoEn)}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

@@ -69,11 +69,11 @@ export function SubirPdf({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="border-campo flex flex-col gap-1 rounded-lg border border-dashed p-4">
+      <div className="bg-primary-container border-primary flex flex-col items-center gap-2 rounded-lg border-2 border-dashed p-6 text-center">
         <p className="font-bold">{reemplazar ? 'Reemplazar el PDF' : 'Sube el PDF del grupo'}</p>
-        <p className="text-ink-muted text-sm">
+        <p className="text-sm">
           Solo PDF, máximo 10 MB. Nombre sugerido:{' '}
-          <span className="font-mono">{nombreArchivoEntrega(grupo, eventoNombre)}</span>
+          <span className="font-mono break-words">{nombreArchivoEntrega(grupo, eventoNombre)}</span>
         </p>
         <input
           ref={entrada}
@@ -88,8 +88,8 @@ export function SubirPdf({
           }}
         />
         <Boton
-          variante={reemplazar ? 'secundario' : 'acento'}
-          className="mt-2 self-start"
+          variante={reemplazar ? 'secundario' : 'primario'}
+          className="mt-2 w-full sm:w-auto"
           disabled={estado === 'subiendo'}
           onClick={() => entrada.current?.click()}
         >

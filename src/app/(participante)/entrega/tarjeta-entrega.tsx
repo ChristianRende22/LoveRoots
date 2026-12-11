@@ -1,7 +1,12 @@
-import { entregaAbierta, formatearTamano } from '@/modules/entregas/domain/entrega';
+import {
+  entregaAbierta,
+  formatearTamano,
+  nombreArchivoEntrega,
+} from '@/modules/entregas/domain/entrega';
 import type { MiInscripcion } from '@/modules/participantes/infrastructure/consultas';
 import { obtenerContenedor } from '@/server/contenedor';
 import { formatearFechaLimite } from '@/shared/lib/fechas';
+import { Alerta } from '@/shared/ui/alerta';
 import { DialogoConfirmacion } from '@/shared/ui/dialogo-confirmacion';
 import { Tarjeta } from '@/shared/ui/tarjeta';
 import { cederLiderazgo, reclamarLiderazgo } from './acciones';
@@ -63,13 +68,16 @@ export async function TarjetaEntrega({
           {lider.soyYo ? 'Tú eres la persona líder de este grupo.' : lider.nombre}
         </p>
       ) : (
-        <p className="text-sm">Tu grupo aún no tiene líder.</p>
+        <Alerta tono="aviso">Tu grupo aún no tiene líder.</Alerta>
       )}
 
       {vigente && (
         <div className="border-outline flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
           <div className="flex min-w-0 flex-col">
-            <span className="truncate font-bold">{vigente.nombreOriginal}</span>
+            {/* El nombre estándar lo pone la app, sin importar cómo se llamaba el archivo subido. */}
+            <span className="font-bold break-words">
+              {nombreArchivoEntrega(inscripcion.grupo, inscripcion.eventoNombre)}
+            </span>
             <span className="text-ink-muted text-sm">
               {formatearTamano(vigente.tamanoBytes)} · Subido por{' '}
               {vigente.subidoPor ?? 'alguien del grupo'}, {formatearFechaLimite(vigente.creadoEn)}

@@ -6,6 +6,7 @@ import {
   type ErrorEntrega,
   type FilaEntregaAdmin,
   type MiembroEquipo,
+  type VersionAnterior,
   type VersionEntrega,
 } from '../domain/entrega';
 import type { EntregaRepository } from '../domain/entrega-repository';
@@ -83,6 +84,32 @@ export class SupabaseEntregaRepository implements EntregaRepository {
               subidoEn: new Date(f.subido_en),
             }
           : null,
+    }));
+  }
+
+  async anterioresAdmin(eventoId: string): Promise<VersionAnterior[]> {
+    // Sin función nueva: RLS ya deja leer estas tres tablas al admin del evento (y a nadie más).
+    const [versiones, grupos, participantes] = await Promise.all([
+      this.db
+        .from('entregas_grupo')
+        .select('id, grupo_id, subido_por, nombre_original, creado_en')
+        .eq('evento_id', eventoId)
+        .eq('vigente', false)
+        .order('creado_en', { ascending: false }),
+      this.db.from('grupos').select('id, numero').eq('evento_id', eventoId),
+      this.db.from('participantes').select('id, nombre').eq('evento_id', eventoId),
+    ]);
+    const error = versiones.error ?? grupos.error ?? participantes.error;
+    if (error) throw new Error(error.message);
+
+    const numeros = new Map(grupos.data?.map((g) => [g.id, g.numero]));
+    const nombres = new Map(participantes.data?.map((p) => [p.id, p.nombre]));
+    return (versiones.data ?? []).map((v) => ({
+      id: v.id,
+      grupo: numeros.get(v.grupo_id) ?? 0,
+      nombreOriginal: v.nombre_original,
+      subidoPor: v.subido_por ? (nombres.get(v.subido_por) ?? null) : null,
+      subidoEn: new Date(v.creado_en),
     }));
   }
 

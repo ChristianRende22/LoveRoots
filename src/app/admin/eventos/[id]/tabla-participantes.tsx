@@ -119,7 +119,7 @@ export function TablaParticipantes({
                       </span>
                     )}
                   </td>
-                  <td className="p-3">Grupo {p.grupo}</td>
+                  <td className="p-3 whitespace-nowrap">Grupo {p.grupo}</td>
                   <td className="p-3">{p.vinculado ? 'Sí' : 'No'}</td>
                   <td className="p-3">
                     {editable ? (

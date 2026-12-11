@@ -220,6 +220,9 @@ export class EntregaRepositoryEnMemoria implements EntregaRepository {
   async versiones() {
     return [];
   }
+  async anterioresAdmin() {
+    return [];
+  }
   async listarAdmin() {
     return [];
   }

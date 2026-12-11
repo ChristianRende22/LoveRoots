@@ -19,7 +19,7 @@ describe('fechas', () => {
 
   it('formatea en español y en hora local', () => {
     expect(formatearFechaLimite(new Date('2027-01-11T05:59:00Z'))).toBe(
-      'domingo, 10 de enero, 23:59 h',
+      'domingo, 10 de enero, 23:59\u00a0h',
     );
   });
 

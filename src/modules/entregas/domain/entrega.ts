@@ -35,6 +35,15 @@ export interface FilaEntregaAdmin {
   } | null;
 }
 
+/** Versión ya reemplazada, para el historial del admin. Su archivo se borró: solo queda el registro. */
+export interface VersionAnterior {
+  readonly id: string;
+  readonly grupo: number;
+  readonly nombreOriginal: string;
+  readonly subidoPor: string | null;
+  readonly subidoEn: Date;
+}
+
 export type ErrorEntrega =
   | 'NO_AUTORIZADO'
   | 'FUERA_DE_FASE'

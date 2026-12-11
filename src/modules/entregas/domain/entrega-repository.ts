@@ -1,5 +1,11 @@
 import type { Result } from '@/shared/domain/result';
-import type { ErrorEntrega, FilaEntregaAdmin, MiembroEquipo, VersionEntrega } from './entrega';
+import type {
+  ErrorEntrega,
+  FilaEntregaAdmin,
+  MiembroEquipo,
+  VersionAnterior,
+  VersionEntrega,
+} from './entrega';
 
 /**
  * Puerto de la entrega de PDF por grupo (NUEVO-09). Agrupa lo que hace falta de la base y del
@@ -12,6 +18,8 @@ export interface EntregaRepository {
   versiones(eventoId: string): Promise<VersionEntrega[]>;
   /** Admin: un grupo por fila con su líder y su PDF vigente. */
   listarAdmin(eventoId: string): Promise<FilaEntregaAdmin[]>;
+  /** Admin: versiones reemplazadas de todos los grupos, la más reciente primero. */
+  anterioresAdmin(eventoId: string): Promise<VersionAnterior[]>;
 
   reclamarLiderazgo(eventoId: string): Promise<Result<void, ErrorEntrega>>;
   cederLiderazgo(eventoId: string, nuevoId: string): Promise<Result<void, ErrorEntrega>>;
