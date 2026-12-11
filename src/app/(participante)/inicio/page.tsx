@@ -7,6 +7,7 @@ import {
   listarCompaneros,
   obtenerMiInscripcion,
 } from '@/modules/participantes/infrastructure/consultas';
+import { pideEntrega } from '@/modules/entregas/domain/entrega';
 import { obtenerContenedor } from '@/server/contenedor';
 import { requerirSesion } from '@/server/guardias';
 import { aceptaEvaluaciones, cierraPronto } from '@/modules/eventos/domain/evento';
@@ -15,6 +16,7 @@ import { Alerta } from '@/shared/ui/alerta';
 import { EstadoVacio } from '@/shared/ui/estado-vacio';
 import { InsigniaFase } from '@/shared/ui/insignia-fase';
 import { Tarjeta } from '@/shared/ui/tarjeta';
+import { TarjetaEntrega } from '../entrega/tarjeta-entrega';
 
 export const metadata: Metadata = { title: 'Inicio' };
 
@@ -59,6 +61,9 @@ async function Contenido() {
   if (!fase.permiteEvaluar) {
     return (
       <>
+        {pideEntrega({ fase: inscripcion.fase, fechaLimitePdf: inscripcion.fechaLimitePdf }) && (
+          <TarjetaEntrega inscripcion={inscripcion} ahora={ahora} />
+        )}
         <EstadoVacio
           insignia={<InsigniaFase fase={inscripcion.fase} />}
           titulo="La evaluación aún no abre"

@@ -31,6 +31,12 @@ export function describirAccion(accion: string, detalle: Record<string, unknown>
       return `Eliminó a ${t('nombre')} (${t('carnet')})`;
     case 'grupo.asignar_lider':
       return `Marcó a ${t('nombre')} como líder del grupo ${t('grupo')}`;
+    case 'lider.reclamar':
+      return `Un participante pidió ser líder del grupo ${t('grupo')}`;
+    case 'lider.ceder':
+      return `El líder del grupo ${t('grupo')} cedió el liderazgo a otro integrante`;
+    case 'entrega.subir':
+      return `El grupo ${t('grupo')} subió su PDF`;
     case 'correo.apertura':
       return `Envió el aviso de apertura (${t('enviados')} enviados, ${t('fallidos')} fallidos)`;
     case 'correo.recordatorio':

@@ -18,6 +18,11 @@ export function PestanasEvento({ eventoId }: { eventoId: string }) {
       activa: ruta === base || ruta.startsWith(`${base}/importar`),
     },
     {
+      href: `${base}/entregas`,
+      texto: 'Entregas',
+      activa: ruta.startsWith(`${base}/entregas`),
+    },
+    {
       href: `${base}/configuracion`,
       texto: 'Configuración',
       activa: ruta.startsWith(`${base}/configuracion`),

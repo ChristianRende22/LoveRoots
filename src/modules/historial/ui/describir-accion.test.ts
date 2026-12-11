@@ -26,6 +26,16 @@ describe('describirAccion', () => {
     );
   });
 
+  it('describe el liderazgo y la entrega del PDF (NUEVO-09)', () => {
+    expect(describirAccion('lider.reclamar', { grupo: 4 })).toBe(
+      'Un participante pidió ser líder del grupo 4',
+    );
+    expect(describirAccion('lider.ceder', { grupo: 4 })).toBe(
+      'El líder del grupo 4 cedió el liderazgo a otro integrante',
+    );
+    expect(describirAccion('entrega.subir', { grupo: 4 })).toBe('El grupo 4 subió su PDF');
+  });
+
   it('no rompe con detalle incompleto ni con acciones desconocidas', () => {
     expect(describirAccion('admin.quitar', {})).toBe('Quitó el acceso de ');
     expect(describirAccion('otra.cosa', {})).toBe('otra.cosa');

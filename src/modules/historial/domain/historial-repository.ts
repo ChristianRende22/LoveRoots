@@ -22,6 +22,9 @@ export type AccionHistorial =
   | 'participante.editar'
   | 'participante.cambiar_grupo'
   | 'grupo.asignar_lider'
+  | 'lider.reclamar'
+  | 'lider.ceder'
+  | 'entrega.subir'
   | 'exportar.csv';
 
 export interface EntradaHistorial {

@@ -26,7 +26,7 @@ export function formatearFechaLimite(fecha: Date): string {
     hourCycle: 'h23',
     timeZone: ZONA_HORARIA,
   }).format(fecha);
-  return `${dia}, ${hora} h`;
+  return `${dia}, ${hora}\u00a0h`; // espacio duro: la "h" no queda sola en otra línea
 }
 
 /**

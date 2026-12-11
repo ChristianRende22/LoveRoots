@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { estadoDeFase } from '@/modules/eventos/domain/fase';
+import { gruposDeTamanoRaro } from '@/modules/participantes/domain/tamano-grupos';
 import { obtenerContenedor, obtenerUsuarioActual } from '@/server/contenedor';
+import { Alerta } from '@/shared/ui/alerta';
 import { Tarjeta } from '@/shared/ui/tarjeta';
 import { TablaParticipantes } from './tabla-participantes';
 
@@ -29,6 +31,13 @@ async function Participantes({ params }: Props) {
   if (!evento) notFound();
   const fase = estadoDeFase(evento.fase);
   const lista = await gestion.listar(id);
+  // RF-22: misma regla que el importador, para ver también los grupos raros ya guardados.
+  const gruposRaros = gruposDeTamanoRaro(lista.map((p) => p.grupo));
+  // NUEVO-09: grupos donde nadie es líder (nadie puede subir el PDF).
+  const gruposConLider = new Set(lista.filter((p) => p.esLider).map((p) => p.grupo));
+  const gruposSinLider = [...new Set(lista.map((p) => p.grupo))]
+    .filter((g) => !gruposConLider.has(g))
+    .sort((a, b) => a - b);
 
   return (
     <Tarjeta className="flex flex-col gap-4">
@@ -43,6 +52,18 @@ async function Participantes({ params }: Props) {
           </Link>
         )}
       </div>
+      {gruposRaros.map((a) => (
+        <Alerta key={a.grupo} tono="aviso">
+          El grupo {a.grupo} tiene {a.integrantes} {a.integrantes === 1 ? 'persona' : 'personas'} y
+          la mayoría tiene {a.tamanoTipico}. Revisa si es correcto.
+        </Alerta>
+      ))}
+      {gruposSinLider.length > 0 && evento.fechaLimitePdf && (
+        <Alerta tono="aviso" titulo={`${gruposSinLider.length} sin líder`}>
+          Sin líder nadie puede subir el PDF: {gruposSinLider.map((g) => `Grupo ${g}`).join(', ')}.
+          Cada grupo puede elegirlo desde su inicio, o márcalo tú con “Marcar como líder”.
+        </Alerta>
+      )}
       {lista.length === 0 ? (
         <p className="text-ink-muted">
           Aún no hay participantes. Importa el Excel o CSV con carnet, nombre y grupo.

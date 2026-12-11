@@ -13,9 +13,10 @@ interface FilaEvento {
   fase: string;
   fecha_limite: string | null;
   fecha_limite_pdf: string | null;
+  cerrado_en: string | null;
 }
 
-const COLUMNAS = 'id, nombre, descripcion, fase, fecha_limite, fecha_limite_pdf';
+const COLUMNAS = 'id, nombre, descripcion, fase, fecha_limite, fecha_limite_pdf, cerrado_en';
 
 const aIso = (fecha: Date | null) => fecha?.toISOString() ?? null;
 
@@ -42,6 +43,7 @@ function aEvento(fila: FilaEvento): Evento {
     fase: fila.fase,
     fechaLimite: fila.fecha_limite ? new Date(fila.fecha_limite) : null,
     fechaLimitePdf: fila.fecha_limite_pdf ? new Date(fila.fecha_limite_pdf) : null,
+    cerradoEn: fila.cerrado_en ? new Date(fila.cerrado_en) : null,
   };
 }
 

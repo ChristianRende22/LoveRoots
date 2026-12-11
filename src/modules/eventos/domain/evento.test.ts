@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { aceptaEvaluaciones, aceptaVinculacion, cierraPronto, type Evento } from './evento';
+import {
+  aceptaEvaluaciones,
+  aceptaVinculacion,
+  cierraPronto,
+  eventoVencido,
+  type Evento,
+} from './evento';
 
 const cierre = new Date('2027-01-10T23:59:00-06:00');
 const base: Evento = {
@@ -9,6 +15,7 @@ const base: Evento = {
   fase: 'evaluacion',
   fechaLimite: cierre,
   fechaLimitePdf: null,
+  cerradoEn: null,
 };
 
 describe('Evento', () => {
@@ -42,5 +49,32 @@ describe('Evento', () => {
   it('permite vincular cuenta en Registro', () => {
     expect(aceptaVinculacion({ ...base, fase: 'registro' })).toBe(true);
     expect(aceptaVinculacion({ ...base, fase: 'borrador' })).toBe(false);
+  });
+});
+
+describe('eventoVencido (NUEVO-04)', () => {
+  const cerrado = { fase: 'cerrado' as const, cerradoEn: new Date('2027-01-31T12:00:00Z') };
+
+  it('no vence antes de 6 meses', () => {
+    expect(eventoVencido(cerrado, new Date('2027-07-31T11:59:59Z'))).toBe(false);
+  });
+
+  it('vence justo a los 6 meses de calendario', () => {
+    expect(eventoVencido(cerrado, new Date('2027-07-31T12:00:00Z'))).toBe(true);
+    expect(eventoVencido(cerrado, new Date('2028-01-01T00:00:00Z'))).toBe(true);
+  });
+
+  it('un evento que no está cerrado nunca vence', () => {
+    const enEvaluacion = {
+      fase: 'evaluacion' as const,
+      cerradoEn: new Date('2020-01-01T00:00:00Z'),
+    };
+    expect(eventoVencido(enEvaluacion, new Date('2030-01-01T00:00:00Z'))).toBe(false);
+  });
+
+  it('un cerrado sin fecha de cierre no vence (no se puede saber)', () => {
+    expect(
+      eventoVencido({ fase: 'cerrado', cerradoEn: null }, new Date('2030-01-01T00:00:00Z')),
+    ).toBe(false);
   });
 });
